@@ -39,33 +39,48 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import re
+          import xml.etree.ElementTree as ET
 
           manifest = Path("android/app/src/main/AndroidManifest.xml")
-          text = manifest.read_text(encoding="utf-8")
+          android_ns = "{http://schemas.android.com/apk/res/android}"
+          ET.register_namespace("android", "http://schemas.android.com/apk/res/android")
 
-          if "android.permission.INTERNET" not in text:
-              text = re.sub(
-                  r"(<manifest\\b[^>]*>)",
-                  r'\\1\n    <uses-permission android:name="android.permission.INTERNET" />',
-                  text,
-                  count=1,
+          tree = ET.parse(manifest)
+          root = tree.getroot()
+
+          internet_permission = "android.permission.INTERNET"
+          has_internet = any(
+              node.tag == "uses-permission"
+              and node.get(android_ns + "name") == internet_permission
+              for node in root
+          )
+          if not has_internet:
+              ET.SubElement(
+                  root,
+                  "uses-permission",
+                  {android_ns + "name": internet_permission},
               )
 
-          if "<queries>" not in text:
-              text = text.replace(
-                  "<application",
-                  """<queries>
-                  <intent>
-                      <action android:name="android.intent.action.TTS_SERVICE" />
-                  </intent>
-              </queries>
-              <application""",
-                  1,
-              )
+          tts_action = "android.intent.action.TTS_SERVICE"
+          has_tts_query = any(
+              node.get(android_ns + "name") == tts_action
+              for node in root.findall("./queries/intent/action")
+          )
+          if not has_tts_query:
+              queries = root.find("queries")
+              if queries is None:
+                  queries = ET.Element("queries")
+                  application = root.find("application")
+                  root.insert(root.index(application), queries)
+              intent = ET.SubElement(queries, "intent")
+              ET.SubElement(intent, "action", {android_ns + "name": tts_action})
 
-          text = re.sub(r'android:label="[^"]*"', 'android:label="أنا شاطر"', text, count=1)
-          manifest.write_text(text, encoding="utf-8")
+          application = root.find("application")
+          if application is None:
+              raise RuntimeError("Android application element is missing")
+          application.set(android_ns + "label", "أنا شاطر")
+
+          tree.write(manifest, encoding="utf-8", xml_declaration=True)
           PY
 
       - name: Verify the packaged HTML matches the original
