@@ -1435,7 +1435,11 @@
       document.getElementById('starsCount').textContent = state.stars;
       const totalChapters = 10;
       const doneCount = state.completedChapters.length;
-      document.getElementById('progressText').textContent = `${doneCount} / ${totalChapters} فصول مكتملة`;
+      document.getElementById('progressText').textContent = `أنجزت ${doneCount} من ${totalChapters} فصول`;
+      const heroProgress = document.getElementById('heroProgress');
+      if (heroProgress) heroProgress.textContent = `🎯 أنجزت ${doneCount} من ${totalChapters} فصول`;
+      const medalCount = document.getElementById('medalCount');
+      if (medalCount) medalCount.textContent = `${curriculum.filter(unit => unit.chapters.every(ch => state.completedChapters.includes(ch.id))).length}/5`;
       document.getElementById('progressFill').style.width = `${(doneCount / totalChapters) * 100}%`;
 
       const badgesRow = document.getElementById('badgesRow');
