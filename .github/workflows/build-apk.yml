@@ -81,6 +81,31 @@ jobs:
           application.set(android_ns + "label", "أنا شاطر")
 
           tree.write(manifest, encoding="utf-8", xml_declaration=True)
+
+          gradle_candidates = [
+              Path("android/app/build.gradle.kts"),
+              Path("android/app/build.gradle"),
+          ]
+          gradle_file = next((item for item in gradle_candidates if item.exists()), None)
+          if gradle_file is None:
+              raise RuntimeError("Android app Gradle file is missing")
+
+          gradle_text = gradle_file.read_text(encoding="utf-8")
+          gradle_text = re.sub(
+              r"(?m)^(\\s*)minSdk\\s*=\\s*flutter\\.minSdkVersion",
+              r"\\g<1>minSdk = 24",
+              gradle_text,
+              count=1,
+          )
+          gradle_text = re.sub(
+              r"(?m)^(\\s*)minSdkVersion\\s+flutter\\.minSdkVersion",
+              r"\\g<1>minSdkVersion 24",
+              gradle_text,
+              count=1,
+          )
+          if "flutter.minSdkVersion" in gradle_text:
+              raise RuntimeError("Could not set Android minSdk to 24")
+          gradle_file.write_text(gradle_text, encoding="utf-8")
           PY
 
       - name: Verify the packaged HTML matches the original
