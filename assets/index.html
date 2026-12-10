@@ -629,72 +629,115 @@
       text-align: center;
       max-width: 90%;
     }
+  
+    /* Screenshot-matched Iraqi primary science app theme */
+    body{background:#050505;color:#202b3b;min-height:100vh;padding:12px 0}
+    .app-frame{width:min(100%,720px);min-height:calc(100vh - 24px);margin:0 auto;background:#eaf8ff;border-radius:34px;overflow:hidden;border-left:12px solid #38bdf8;box-shadow:0 0 0 1px rgba(255,255,255,.7)}
+    header{position:relative;top:auto;background:#fff;padding:18px 22px 14px;box-shadow:0 5px 0 #d9f2ff;display:flex;flex-direction:column;align-items:stretch;gap:14px}
+    .brand{width:100%;justify-content:center;gap:12px;cursor:pointer}
+    .brand-icon{order:2;width:64px;height:64px;border-radius:22px;font-size:2.25rem;background:linear-gradient(145deg,#60a5fa,#0ea5e9);box-shadow:0 5px 0 #bae6fd}
+    .brand-title{order:1;text-align:center}
+    .brand-title h1{font-size:clamp(1.15rem,4.3vw,1.8rem);line-height:1.35;color:#07516f}
+    .brand-title span{display:none}
+    .header-controls{width:100%;justify-content:center;gap:9px;flex-wrap:nowrap}
+    .pill-badge,.btn-icon{min-height:58px;justify-content:center;border-radius:22px;padding:8px 12px;font-size:.88rem;box-shadow:0 4px 0 rgba(15,23,42,.12);white-space:nowrap}
+    .pill-badge{flex:1;background:#fff4c7;border:2px solid #f4d76b;color:#8a4a08;font-size:1.05rem}
+    #soundToggleBtn{flex:1;background:#e0f2fe;border:2px solid #8bd4f3;color:#075985}
+    .header-controls .btn-icon:first-child{flex:1;background:#d9fbf3;border:2px solid #8ce6d2;color:#087e70;font-size:.82rem}
+    .container{max-width:100%;padding:18px 16px 42px;background-color:#effaff;background-image:radial-gradient(#b8e7f7 2px,transparent 2px);background-size:38px 38px}
+    .progress-card{padding:0;margin:0 0 18px;border:0;border-radius:26px;background:#fff;box-shadow:0 7px 0 #c5eaf8;overflow:hidden}
+    .progress-header{padding:14px 18px 8px;margin:0;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:.92rem;color:#08769a}
+    .progress-bar-bg{height:10px;margin:0 18px;background:#e6f5fb}
+    .progress-bar-fill{background:linear-gradient(90deg,#38bdf8,#34d399)}
+    .badges-row{margin:10px 14px 14px;gap:8px;overflow:visible}
+    .medal{min-width:0;padding:8px 5px;border-radius:18px;border:2px solid #e8d7ff;background:#f8efff;opacity:1;box-shadow:0 3px 0 #e5d7f4}
+    .medal.unlocked{background:#fff7d6;border-color:#f5d76d}
+    .medal-icon{font-size:1.35rem}
+    .medal-name{font-size:.68rem}
+    .home-hero{background:#fff;border:6px solid #bceafa;border-radius:34px;padding:24px 18px 28px;margin:0 0 24px;text-align:center;box-shadow:0 8px 0 rgba(14,116,144,.12)}
+    .hero-greeting{display:inline-block;background:#e6f5ff;color:#07516f;border-radius:99px;padding:7px 18px;font-weight:900;font-size:.98rem;margin-bottom:12px}
+    .home-hero h2{font-size:clamp(1.55rem,6vw,2.25rem);line-height:1.45;margin:0 0 12px;font-weight:900;color:#172033}
+    .home-hero p{font-size:clamp(1rem,3.7vw,1.25rem);line-height:1.8;font-weight:800;color:#596575;margin:0 auto 18px;max-width:520px}
+    .hero-listen{width:min(100%,320px);border:0;border-radius:24px;padding:15px 18px;background:#12a5dc;color:#fff;font-size:1.2rem;font-weight:900;box-shadow:0 7px 0 #9baeb8;cursor:pointer}
+    .hero-progress{width:fit-content;max-width:100%;margin:18px auto 0;padding:11px 18px;border-radius:24px;background:#dcfaef;border:3px solid #7ce1bf;color:#08765a;font-size:1.05rem;font-weight:900}
+    .hero-mascot{font-size:4.6rem;line-height:1.3;margin-top:5px}
+    .section-title{font-size:1.4rem;color:#07516f;margin:0 0 14px}
+    .units-grid{display:grid;grid-template-columns:1fr;gap:20px}
+    .unit-card{padding:0;background:#fff0f2;border:5px solid #f7a0b2;border-radius:34px;overflow:hidden;box-shadow:0 7px 0 rgba(15,23,42,.12);display:block}
+    .unit-card:hover{transform:none}
+    .unit-card-head{display:flex;align-items:center;justify-content:center;gap:12px;padding:18px 16px;background:linear-gradient(120deg,#e83d8e,#f43f68);color:#fff;text-align:center}
+    .unit-card-head h3{margin:0;font-size:clamp(1.2rem,4.6vw,1.65rem);line-height:1.5;font-weight:900}
+    .unit-card-head .unit-emoji{width:60px;height:60px;font-size:2rem;border-radius:20px;background:rgba(255,255,255,.16)}
+    .unit-card-body{padding:16px;display:flex;flex-direction:column;gap:14px}
+    .unit-badge{display:none}
+    .unit-header{display:none}
+    .chapters-list{gap:14px}
+    .chapter-btn{min-height:148px;padding:18px 16px;background:#fff;border:0;border-radius:25px;box-shadow:0 7px 0 #d8d0d0;display:grid;grid-template-columns:68px minmax(0,1fr) 94px;gap:10px;text-align:center}
+    .chapter-btn .chapter-arrow{grid-column:1;grid-row:1;align-self:center;justify-self:center;width:58px;height:58px;border-radius:50%;background:#fff2c7;color:#d97706;display:grid;place-items:center;font-size:1.5rem}
+    .chapter-btn .chapter-title{grid-column:2;grid-row:1;align-self:center;font-size:1.1rem;line-height:1.55;font-weight:900;color:#202b3b}
+    .chapter-btn .chapter-meta{grid-column:2;grid-row:2;font-size:.83rem;line-height:1.6;color:#77808c;font-weight:800}
+    .chapter-btn .chapter-art{grid-column:3;grid-row:1 / span 2;align-self:center;justify-self:center;width:88px;height:88px;border-radius:22px;border:3px solid #f4b2c0;background:#fff0f2;display:grid;place-items:center;font-size:2.8rem}
+    .chapter-btn.completed{background:#f0fff8;border:2px solid #9de5c6}
+    .chapter-btn:hover{background:#fff;border-color:transparent}
+    .back-bar,.tabs,.lesson-card,.activity-box{border-radius:24px}
+    @media(max-width:420px){body{padding:0}.app-frame{min-height:100vh;border-radius:0 0 28px 28px;border-left-width:8px}.container{padding:16px 12px 36px}header{padding:14px 12px 12px}.brand-icon{width:54px;height:54px}.header-controls{gap:6px}.pill-badge,.btn-icon{min-height:52px;padding:6px 8px;font-size:.76rem}.chapter-btn{grid-template-columns:48px minmax(0,1fr) 76px;min-height:138px;padding:14px 10px;gap:7px}.chapter-btn .chapter-arrow{width:44px;height:44px}.chapter-btn .chapter-art{width:70px;height:76px;font-size:2.25rem}.chapter-btn .chapter-title{font-size:1rem}.chapter-btn .chapter-meta{font-size:.72rem}.home-hero{padding:20px 13px 24px}}
+    @media(min-width:600px){.units-grid{grid-template-columns:1fr}.unit-card-body{padding:22px}.chapter-btn{grid-template-columns:76px minmax(0,1fr) 112px}.chapter-btn .chapter-art{width:98px;height:98px}}
+
   </style>
 </head>
 <body>
-
-  <header>
-    <div class="brand" onclick="goHome()">
-      <div class="brand-icon">🔬</div>
-      <div class="brand-title">
-        <h1>العلوم الممتعة 🇮🇶</h1>
-        <span>الصف الثاني الابتدائي - المنهج الكامل</span>
-      </div>
-    </div>
-
-    <div class="header-controls">
-      <button class="btn-icon" onclick="testAudio()" title="اختبار الصوت">
-        🔔 اختبار الصوت
-      </button>
-      <button id="soundToggleBtn" class="btn-icon active-sound" onclick="toggleSound()">
-        🔊 الصوت: يعمل
-      </button>
-      <div class="pill-badge">
-        ⭐ <span id="starsCount">0</span> نجمة
-      </div>
-    </div>
-  </header>
-
-  <div class="container">
-    <!-- HOME VIEW -->
-    <div id="homeView">
-      <div class="progress-card">
-        <div class="progress-header">
-          <span>🏆 رحلتك في كتاب العلوم</span>
-          <span id="progressText">0 / 10 فصول مكتملة</span>
+  <div class="app-frame">
+    <header>
+      <div class="brand" onclick="goHome()">
+        <div class="brand-icon">🔬</div>
+        <div class="brand-title">
+          <h1>علوم الصف الثاني الابتدائي 🇮🇶</h1>
+          <span>العلوم الممتعة</span>
         </div>
-        <div class="progress-bar-bg">
-          <div id="progressFill" class="progress-bar-fill"></div>
+      </div>
+      <div class="header-controls">
+        <div class="pill-badge">⭐ <span id="starsCount">0</span></div>
+        <div class="pill-badge" style="background:#f7edff;border-color:#dfc5ff;color:#8136c9">🏅 <span id="medalCount">0/5</span></div>
+        <button class="btn-icon" onclick="testAudio()" title="اختبار الصوت">🔔</button>
+        <button id="soundToggleBtn" class="btn-icon active-sound" onclick="toggleSound()">🔊</button>
+      </div>
+    </header>
+    <div class="container">
+      <div id="homeView">
+        <div class="progress-card">
+          <div class="progress-header">
+            <span>🏆 رحلتك في كتاب العلوم</span>
+            <span id="progressText">أنجزت 0 من 10 فصول</span>
+          </div>
+          <div class="progress-bar-bg"><div id="progressFill" class="progress-bar-fill"></div></div>
+          <div class="badges-row" id="badgesRow"></div>
         </div>
-        <div class="badges-row" id="badgesRow"></div>
+        <section class="home-hero">
+          <div class="hero-greeting">أهلاً بك يا بطل العلوم! 👋</div>
+          <h2>هيا نستكشف كتاب العلوم معاً!</h2>
+          <p>اختر أي فصل من الوحدات الخمس لنتعلم بالصور والصوت، ونلعب الألعاب الممتعة ونجمع النجوم ⭐</p>
+          <button class="hero-listen" onclick="speakArabic('أهلاً بك يا بطل العلوم! هيا نستكشف كتاب العلوم معاً ونتعلم ونلعب.')">🔊 اسمع الترحيب</button>
+          <div class="hero-progress" id="heroProgress">🎯 أنجزت 0 من 10 فصول</div>
+          <div class="hero-mascot">👨‍🔬</div>
+        </section>
+        <h2 class="section-title">📚 وحدات كتاب العلوم</h2>
+        <div class="units-grid" id="unitsGrid"></div>
       </div>
-
-      <h2 class="section-title">📚 وحدات الكتاب الخمس</h2>
-      <div class="units-grid" id="unitsGrid"></div>
+      <div id="chapterView" class="hidden">
+        <div class="back-bar">
+          <button class="btn-back" onclick="goHome()">➡️ العودة للوحدات</button>
+          <div id="chapterHeaderTitle" style="font-weight:900;font-size:1.1rem;color:var(--primary-dark)"></div>
+        </div>
+        <div class="tabs">
+          <button id="tabLearn" class="tab-btn active" onclick="switchTab('learn')">📖 الشرح الممتع</button>
+          <button id="tabPlay" class="tab-btn" onclick="switchTab('play')">🎮 العب واختبر نفسك</button>
+        </div>
+        <div id="learnSection"></div>
+        <div id="playSection" class="hidden"></div>
+      </div>
     </div>
-
-    <!-- CHAPTER VIEW -->
-    <div id="chapterView" class="hidden">
-      <div class="back-bar">
-        <button class="btn-back" onclick="goHome()">➡️ العودة للوحدات</button>
-        <div id="chapterHeaderTitle" style="font-weight: 900; font-size: 1.1rem; color: var(--primary-dark);"></div>
-      </div>
-
-      <div class="tabs">
-        <button id="tabLearn" class="tab-btn active" onclick="switchTab('learn')">📖 الشرح الممتع</button>
-        <button id="tabPlay" class="tab-btn" onclick="switchTab('play')">🎮 العب واختبر نفسك</button>
-      </div>
-
-      <!-- LEARN TAB -->
-      <div id="learnSection"></div>
-
-      <!-- PLAY TAB -->
-      <div id="playSection" class="hidden"></div>
-    </div>
+    <div id="toast" class="toast hidden"></div>
   </div>
-
-  <div id="toast" class="toast hidden"></div>
-
   <script>
     // ==========================================
     // 1. CURRICULUM DATA (ALL 5 UNITS, 10 CHAPTERS)
@@ -1414,39 +1457,37 @@
     // ==========================================
     function renderHome() {
       renderHeaderAndProgress();
+      const doneCount = state.completedChapters.length;
+      const heroProgress = document.getElementById('heroProgress');
+      if (heroProgress) heroProgress.textContent = `🎯 أنجزت ${doneCount} من 10 فصول`;
+      const medalCount = document.getElementById('medalCount');
+      if (medalCount) medalCount.textContent = `${curriculum.filter(unit => unit.chapters.every(ch => state.completedChapters.includes(ch.id))).length}/5`;
       const grid = document.getElementById('unitsGrid');
       grid.innerHTML = '';
 
       curriculum.forEach(unit => {
-        const card = document.createElement('div');
+        const card = document.createElement('section');
         card.className = 'unit-card';
-        card.style.borderBottomColor = unit.accent;
-
-        let chaptersHTML = '';
-        unit.chapters.forEach(ch => {
+        const chaptersHTML = unit.chapters.map(ch => {
           const isDone = state.completedChapters.includes(ch.id);
-          chaptersHTML += `
+          const chapterIcon = ch.lessons && ch.lessons.length ? ch.lessons[0].icon : unit.emoji;
+          return `
             <button class="chapter-btn ${isDone ? 'completed' : ''}" onclick="openChapter('${ch.id}')">
-              <span>${ch.title}</span>
-              <span>${isDone ? '✅ مكتمل' : 'ابدأ ⬅️'}</span>
+              <span class="chapter-arrow">${isDone ? '✓' : '◀'}</span>
+              <span class="chapter-title">${ch.title}</span>
+              <span class="chapter-meta">شرح مصور + لعبة<br>فرز + اختبار 🎮</span>
+              <span class="chapter-art">${chapterIcon}</span>
             </button>
           `;
-        });
-
+        }).join('');
         card.innerHTML = `
-          <div>
-            <span class="unit-badge" style="background:${unit.color}; color:${unit.accent}">
-              ${unit.chapters.length} فصول تفاعلية
-            </span>
-            <div class="unit-header">
-              <div class="unit-emoji" style="background:${unit.color}">${unit.emoji}</div>
-              <div class="unit-info">
-                <h3>${unit.title}</h3>
-                <p>${unit.desc}</p>
-              </div>
-            </div>
+          <div class="unit-card-head">
+            <div class="unit-emoji">${unit.emoji}</div>
+            <h3>${unit.title}</h3>
           </div>
-          <div class="chapters-list">${chaptersHTML}</div>
+          <div class="unit-card-body">
+            <div class="chapters-list">${chaptersHTML}</div>
+          </div>
         `;
         grid.appendChild(card);
       });
