@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>علوم الصف الثاني الابتدائي 🇮🇶</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #fce7f3 100%);
+      --card-bg: #ffffff;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --secondary: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      font-size: 2rem;
+      background: #e0f2fe;
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 0 #bae6fd;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+
+    .brand-title span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-badge {
+      background: #fef3c7;
+      color: #b45309;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 0 #fde68a;
+    }
+
+    .btn-icon {
+      border: none;
+      background: #f1f5f9;
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 3px 0 #cbd5e1;
+      transition: transform 0.1s;
+    }
+
+    .btn-icon:active {
+      transform: translateY(3px);
+      box-shadow: none;
+    }
+
+    .btn-icon.active-sound {
+      background: #dcfce7;
+      color: #15803d;
+      box-shadow: 0 3px 0 #86efac;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    /* Progress Section */
+    .progress-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      border: 2px solid #e2e8f0;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .progress-bar-bg {
+      height: 16px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #10b981);
+      border-radius: 99px;
+      transition: width 0.5s ease;
+    }
+
+    .badges-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .medal {
+      flex: 1;
+      min-width: 110px;
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 8px;
+      text-align: center;
+      opacity: 0.55;
+      transition: all 0.3s;
+    }
+
+    .medal.unlocked {
+      opacity: 1;
+      background: #fefce8;
+      border: 2px solid #facc15;
+      transform: scale(1.02);
+    }
+
+    .medal-icon {
+      font-size: 1.6rem;
+      display: block;
+    }
+
+    .medal-name {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    /* Units Grid */
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 900;
+      margin: 0 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-main);
+    }
+
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .unit-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border-bottom: 6px solid #cbd5e1;
+      transition: transform 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .unit-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .unit-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .unit-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .unit-emoji {
+      font-size: 2.6rem;
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .unit-info h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    .unit-info p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .chapters-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chapter-btn {
+      width: 100%;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      transition: all 0.15s;
+      text-align: right;
+    }
+
+    .chapter-btn:hover {
+      background: #f0f9ff;
+      border-color: #38bdf8;
+    }
+
+    .chapter-btn.completed {
+      background: #ecfdf5;
+      border-color: #10b981;
+    }
+
+    /* Chapter View */
+    .hidden {
+      display: none !important;
+    }
+
+    .back-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 10px;
+    }
+
+    .btn-back {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      padding: 10px 18px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 0 #cbd5e1;
+    }
+
+    .btn-back:active {
+      transform: translateY(3px);
+      box-shadow: none;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      background: rgba(255,255,255,0.7);
+      padding: 6px;
+      border-radius: 20px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 12px;
+      border-radius: 15px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+    }
+
+    /* Lesson Cards */
+    .lesson-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      border-right: 8px solid var(--primary);
+      position: relative;
+    }
+
+    .lesson-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .lesson-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lesson-icon {
+      font-size: 2.3rem;
+      background: #f0f9ff;
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .lesson-title-wrap h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+
+    .btn-speak {
+      border: none;
+      background: #fef3c7;
+      color: #b45309;
+      padding: 8px 14px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 0 #fde68a;
+      flex-shrink: 0;
+    }
+
+    .btn-speak.speaking {
+      background: #10b981;
+      color: white;
+      box-shadow: 0 3px 0 #059669;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .lesson-text {
+      font-size: 1.08rem;
+      line-height: 1.8;
+      color: var(--text-main);
+      margin: 8px 0 12px;
+      font-weight: 600;
+    }
+
+    .iraq-example {
+      background: #f0fdf4;
+      border: 1.5px solid #bbf7d0;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #166534;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Interactive Game & Quiz */
+    .activity-box {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .activity-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .activity-header h3 {
+      margin: 0 0 6px;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+
+    .sorting-item-card {
+      background: #fefce8;
+      border: 3px solid #facc15;
+      border-radius: 22px;
+      padding: 22px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .sorting-emoji {
+      font-size: 3.5rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .sorting-label {
+      font-size: 1.3rem;
+      font-weight: 900;
+    }
+
+    .buckets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+    }
+
+    .bucket-btn {
+      border: 3px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 18px;
+      padding: 16px 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bucket-btn:hover {
+      border-color: var(--primary);
+      background: #e0f2fe;
+      transform: translateY(-2px);
+    }
+
+    .quiz-q {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .option-btn {
+      border: 2.5px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: right;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f0f9ff;
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: #10b981;
+      color: #166534;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    .feedback-banner {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 16px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .btn-primary-large {
+      width: 100%;
+      border: none;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: white;
+      padding: 16px;
+      border-radius: 18px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #075985;
+      margin-top: 14px;
+    }
+
+    .btn-primary-large:active {
+      transform: translateY(4px);
+      box-shadow: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: white;
+      padding: 12px 22px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      z-index: 999;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+      max-width: 90%;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand" onclick="goHome()">
+      <div class="brand-icon">🔬</div>
+      <div class="brand-title">
+        <h1>العلوم الممتعة 🇮🇶</h1>
+        <span>الصف الثاني الابتدائي - المنهج الكامل</span>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <button class="btn-icon" onclick="testAudio()" title="اختبار الصوت">
+        🔔 اختبار الصوت
+      </button>
+      <button id="soundToggleBtn" class="btn-icon active-sound" onclick="toggleSound()">
+        🔊 الصوت: يعمل
+      </button>
+      <div class="pill-badge">
+        ⭐ <span id="starsCount">0</span> نجمة
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- HOME VIEW -->
+    <div id="homeView">
+      <div class="progress-card">
+        <div class="progress-header">
+          <span>🏆 رحلتك في كتاب العلوم</span>
+          <span id="progressText">0 / 10 فصول مكتملة</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="progressFill" class="progress-bar-fill"></div>
+        </div>
+        <div class="badges-row" id="badgesRow"></div>
+      </div>
+
+      <h2 class="section-title">📚 وحدات الكتاب الخمس</h2>
+      <div class="units-grid" id="unitsGrid"></div>
+    </div>
+
+    <!-- CHAPTER VIEW -->
+    <div id="chapterView" class="hidden">
+      <div class="back-bar">
+        <button class="btn-back" onclick="goHome()">➡️ العودة للوحدات</button>
+        <div id="chapterHeaderTitle" style="font-weight: 900; font-size: 1.1rem; color: var(--primary-dark);"></div>
+      </div>
+
+      <div class="tabs">
+        <button id="tabLearn" class="tab-btn active" onclick="switchTab('learn')">📖 الشرح الممتع</button>
+        <button id="tabPlay" class="tab-btn" onclick="switchTab('play')">🎮 العب واختبر نفسك</button>
+      </div>
+
+      <!-- LEARN TAB -->
+      <div id="learnSection"></div>
+
+      <!-- PLAY TAB -->
+      <div id="playSection" class="hidden"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    // ==========================================
+    // 1. CURRICULUM DATA (ALL 5 UNITS, 10 CHAPTERS)
+    // ==========================================
+    const curriculum = [
+      {
+        id: 1,
+        title: "الوحدة الأولى: جسم الإنسان وصحته",
+        desc: "نتعرف على أعضائنا الداخلية وكيف نحافظ على صحتنا",
+        emoji: "🫀",
+        color: "#fee2e2",
+        accent: "#ef4444",
+        medal: { icon: "🩺", name: "الطبيب الصغير" },
+        chapters: [
+          {
+            id: "u1c1",
+            title: "الفصل الأول: أعضاء في جسم الإنسان",
+            lessons: [
+              {
+                icon: "🫀",
+                title: "القلب",
+                text: "القلب عضو عضلي بحجم قبضة اليد، يقع في الجهة اليسرى من الصدر. ينبض القلب باستمرار ليضخ الدم إلى جميع أجزاء الجسم.",
+                example: "ضع يدك على صدرك الآن! ستشعر بنبضات قلبك (دق.. دق) خاصة بعد الركض في ساحة المدرسة."
+              },
+              {
+                icon: "🫁",
+                title: "الرئتان",
+                text: "الرئتان عضوان إسفنجيان داخل القفص الصدري، وظيفتهما التنفس. يدخل الهواء النقي في الشهيق ويخرج في الزفير.",
+                example: "عندما نستنشق الهواء النقي في حدائق بغداد أو بساتين النخيل، تمتلئ رئتانا بالأوكسجين."
+              },
+              {
+                icon: "🍽️",
+                title: "المعدة",
+                text: "المعدة عضو يشبه الكيس، تستقبل الطعام الذي نأكله وتقوم بهضمه وتحويله إلى مواد بسيطة يستفيد منها جسمنا.",
+                example: "مضغ الطعام جيداً بالأسنان يساعد المعدة على هضم وجبة الغداء بسهولة."
+              }
+            ],
+            game: {
+              title: "لعبة وظائف الأعضاء 🎯",
+              instruction: "اختر العضو المسؤول عن كل وظيفة:",
+              buckets: [
+                { id: "heart", label: "🫀 القلب" },
+                { id: "lungs", label: "🫁 الرئتان" },
+                { id: "stomach", label: "🍽️ المعدة" }
+              ],
+              items: [
+                { emoji: "🩸", name: "يضخ الدم إلى الجسم", target: "heart" },
+                { emoji: "💨", name: "تساعدنا على التنفس", target: "lungs" },
+                { emoji: "🍎", name: "تهضم الطعام الذي نأكله", target: "stomach" },
+                { emoji: "✊", name: "حجمه بحجم قبضة اليد", target: "heart" }
+              ]
+            },
+            quiz: [
+              {
+                q: "ما العضو الذي يضخ الدم إلى جميع أجزاء الجسم؟",
+                options: ["المعدة", "القلب", "الرئتان"],
+                answer: 1
+              },
+              {
+                q: "ماذا نسمي عملية دخول الهواء إلى الرئتين؟",
+                options: ["الشهيق", "الهضم", "النبض"],
+                answer: 0
+              }
+            ]
+          },
+          {
+            id: "u1c2",
+            title: "الفصل الثاني: الحفاظ على صحة الجسم",
+            lessons: [
+              {
+                icon: "🧼",
+                title: "النظافة والوقاية",
+                text: "نحافظ على صحتنا بغسل اليدين بالماء والصابون قبل الأكل وبعده، وتنظيف الأسنان بالفرشاة والمعجون لحمايتها من التسوس.",
+                example: "غسل اليدين بعد اللعب يمنع الجراثيم من دخول أجسامنا."
+              },
+              {
+                icon: "🥗",
+                title: "الغذاء الصحي والنوم",
+                text: "يحتاج جسمنا إلى الغذاء الصحي مثل الفواكه والخضراوات والحليب والبيض، وإلى النوم المبكر لمدة 8 ساعات يومياً.",
+                example: "التمر العراقي والحليب وجبة فطور رائعة تمنحك النشاط والتركيز في الصف!"
+              }
+            ],
+            game: {
+              title: "لعبة العادات الصحية 🦸‍♂️",
+              instruction: "صنّف السلوك إلى صحي أو غير صحي:",
+              buckets: [
+                { id: "good", label: "✅ عادة صحية" },
+                { id: "bad", label: "❌ عادة غير صحية" }
+              ],
+              items: [
+                { emoji: "🪥", name: "تنظيف الأسنان يومياً", target: "good" },
+                { emoji: "🍭", name: "الإكثار من الحلويات", target: "bad" },
+                { emoji: "😴", name: "النوم المبكر", target: "good" },
+                { emoji: "📱", name: "السهر الطويل أمام الشاشات", target: "bad" }
+              ]
+            },
+            quiz: [
+              {
+                q: "كم ساعة تقريباً يحتاج الطفل للنوم يومياً؟",
+                options: ["ساعتين فقط", "8 ساعات", "15 ساعة"],
+                answer: 1
+              },
+              {
+                q: "أي من الأطعمة التالية يعد غذاءً صحياً؟",
+                options: ["المشروبات الغازية", "الفواكه والحليب", "الرقائق المقلية"],
+                answer: 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "الوحدة الثانية: الكائنات الحية وبيئاتها",
+        desc: "نتعرف على البيئة اليابسة والمائية وتكيف الكائنات الحية",
+        emoji: "🌴",
+        color: "#dcfce7",
+        accent: "#10b981",
+        medal: { icon: "🌿", name: "صديق البيئة" },
+        chapters: [
+          {
+            id: "u2c1",
+            title: "الفصل الثالث: البيئة اليابسة والبيئة المائية",
+            lessons: [
+              {
+                icon: "🏜️",
+                title: "البيئة اليابسة",
+                text: "البيئة اليابسة مكان تعيش فيه الكائنات الحية على الأرض، وتشمل الصحراء والغابات والمراعي والجبال.",
+                example: "النخيل والجمال تعيش في البيئة اليابسة في العراق."
+              },
+              {
+                icon: "🌊",
+                title: "البيئة المائية",
+                text: "البيئة المائية مكان تعيش فيه الكائنات الحية في الماء، وتشمل الأنهار والبحار والأهوار والبحيرات.",
+                example: "نهرا دجلة والفرات وأهوار الجنوب بيئات مائية عذبة تعيش فيها الأسماك والطيور."
+              }
+            ],
+            game: {
+              title: "أين يعيش كل كائن؟ 🌍",
+              instruction: "ضع كل كائن في بيئته المناسبة:",
+              buckets: [
+                { id: "land", label: "🏜️ البيئة اليابسة" },
+                { id: "water", label: "🌊 البيئة المائية" }
+              ],
+              items: [
+                { emoji: "🐪", name: "الجمل", target: "land" },
+                { emoji: "🐟", name: "السمكة", target: "water" },
+                { emoji: "🌴", name: "شجرة النخيل", target: "land" },
+                { emoji: "🐋", name: "الحوت", target: "water" }
+              ]
+            },
+            quiz: [
+              {
+                q: "تُعد الأنهار والأهوار في العراق من:",
+                options: ["البيئة اليابسة", "البيئة المائية", "الفضاء"],
+                answer: 1
+              },
+              {
+                q: "أي من هذه البيئات تعد بيئة يابسة؟",
+                options: ["البحر", "الصحراء", "البحيرة"],
+                answer: 1
+              }
+            ]
+          },
+          {
+            id: "u2c2",
+            title: "الفصل الرابع: تكيف الكائنات الحية للعيش في البيئة",
+            lessons: [
+              {
+                icon: "🐫",
+                title: "تكيف الحيوانات",
+                text: "التكيف هو خاصية تساعد الكائن الحي على العيش في بيئته. للجمل خف عريض يمنعه من الغوص في الرمال، وللأسماك زعانف وخياشيم.",
+                example: "البط في الأهوار له أقدام مسطحة تساعده على السباحة."
+              },
+              {
+                icon: "🌵",
+                title: "تكيف النباتات",
+                text: "نباتات الصحراء مثل الصبار لها أوراق شوكية وسيقان سميكة تخزن الماء وتقلل تبخره في الحر.",
+                example: "نبات البردي والقصب يتكيفان للعيش في مياه الأهوار العراقية."
+              }
+            ],
+            game: {
+              title: "لعبة التكيف الذكي 🦎",
+              instruction: "اختر التكيف المناسب لكل كائن:",
+              buckets: [
+                { id: "desert", label: "☀️ العيش في الصحراء" },
+                { id: "swim", label: "💧 العيش في الماء" }
+              ],
+              items: [
+                { emoji: "🌵", name: "أوراق شوكية تخزن الماء", target: "desert" },
+                { emoji: "🐟", name: "الخياشيم والزعانف", target: "swim" },
+                { emoji: "🐫", name: "الخف العريض والسنام", target: "desert" },
+                { emoji: "🦆", name: "الأقدام المسطحة للسباحة", target: "swim" }
+              ]
+            },
+            quiz: [
+              {
+                q: "ما الذي يساعد السمكة على التنفس تحت الماء؟",
+                options: ["الرئتان", "الخياشيم", "الأجنحة"],
+                answer: 1
+              },
+              {
+                q: "لماذا تكون أوراق نبات الصبار شوكية؟",
+                options: ["لتقليل فقدان الماء", "لتطير في الهواء", "لتسبح في النهر"],
+                answer: 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "الوحدة الثالثة: المادة",
+        desc: "نكتشف حالات المادة الثلاث وكيف تتغير بالتسخين والتبريد",
+        emoji: "🧊",
+        color: "#e0f2fe",
+        accent: "#0284c7",
+        medal: { icon: "🧪", name: "الكيميائي المبدع" },
+        chapters: [
+          {
+            id: "u3c1",
+            title: "الفصل الخامس: حالات المادة",
+            lessons: [
+              {
+                icon: "🧱",
+                title: "المادة الصلبة",
+                text: "المادة الصلبة لها شكل ثابت وحجم ثابت لا يتغير عندما ننقلها من مكان إلى آخر، مثل الكتاب والقلم والحجر.",
+                example: "حقيبتك المدرسية ومسطرتك مواد صلبة."
+              },
+              {
+                icon: "🥛",
+                title: "المادة السائلة والغازية",
+                text: "المادة السائلة لها حجم ثابت وشكل متغير تأخذ شكل الإناء مثل الماء والعصير. أما الغازية فليس لها شكل ولا حجم ثابت مثل الهواء.",
+                example: "الهواء داخل البالون أو كرة القدم هو مادة غازية."
+              }
+            ],
+            game: {
+              title: "فرز حالات المادة 🧊💧🎈",
+              instruction: "صنّف كل شيء حسب حالته:",
+              buckets: [
+                { id: "solid", label: "🧱 صلبة" },
+                { id: "liquid", label: "💧 سائلة" },
+                { id: "gas", label: "🎈 غازية" }
+              ],
+              items: [
+                { emoji: "✏️", name: "قلم رصاص", target: "solid" },
+                { emoji: "🧃", name: "عصير برتقال", target: "liquid" },
+                { emoji: "🎈", name: "هواء البالون", target: "gas" },
+                { emoji: "🧊", name: "مكعب ثلج", target: "solid" }
+              ]
+            },
+            quiz: [
+              {
+                q: "أي من المواد التالية تأخذ شكل الإناء الذي توضع فيه؟",
+                options: ["الحجر", "الماء", "المفتاح"],
+                answer: 1
+              },
+              {
+                q: "الهواء الذي نتنفسه يمثل الحالة:",
+                options: ["الصلبة", "السائلة", "الغازية"],
+                answer: 2
+              }
+            ]
+          },
+          {
+            id: "u3c2",
+            title: "الفصل السادس: تغيرات المادة",
+            lessons: [
+              {
+                icon: "☀️",
+                title: "الانصهار والتبخر (التسخين)",
+                text: "الانصهار هو تحول المادة من الحالة الصلبة إلى السائلة بالتسخين، والتبخر هو تحول الماء إلى بخار بالتسخين.",
+                example: "عندما نترك قطعة زبدة أو ثلج في الشمس تنصهر وتصبح سائلة."
+              },
+              {
+                icon: "❄️",
+                title: "الانجماد والتكاثف (التبريد)",
+                text: "الانجماد هو تحول السائل إلى صلب بالتبريد، والتكاثف هو تحول بخار الماء إلى قطرات ماء بالتبريد.",
+                example: "الماء في مجمدة الثلاجة يتجمد ويصبح ثلجاً صلباً."
+              }
+            ],
+            game: {
+              title: "مختبر التسخين والتبريد 🔥❄️",
+              instruction: "هل يحدث هذا التغير بالتسخين أم بالتبريد؟",
+              buckets: [
+                { id: "heat", label: "🔥 بالتسخين" },
+                { id: "cool", label: "❄️ بالتبريد" }
+              ],
+              items: [
+                { emoji: "🍦", name: "ذوبان المثلجات (الانصهار)", target: "heat" },
+                { emoji: "🧊", name: "تحول الماء إلى ثلج (الانجماد)", target: "cool" },
+                { emoji: "♨️", name: "غليان الماء وتبخره", target: "heat" },
+                { emoji: "💧", name: "تكون قطرات الماء على الزجاج البارد", target: "cool" }
+              ]
+            },
+            quiz: [
+              {
+                q: "تحول الثلج إلى ماء يسمى:",
+                options: ["الانجماد", "الانصهار", "التكاثف"],
+                answer: 1
+              },
+              {
+                q: "عندما نضع الماء في مجمدة الثلاجة يحدث له:",                options: ["انجماد", "تبخر", "انصهار"],
+                answer: 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "الوحدة الرابعة: الطاقة والقوة",
+        desc: "نتعلم أسرار الصوت والضوء وقوة المغناطيس العجيبة",
+        emoji: "🧲",
+        color: "#fef3c7",
+        accent: "#f59e0b",
+        medal: { icon: "⚡", name: "عالم الطاقة" },
+        chapters: [
+          {
+            id: "u4c1",
+            title: "الفصل السابع: الصوت والضوء",
+            lessons: [
+              {
+                icon: "🔔",
+                title: "الصوت والاهتزاز",
+                text: "الصوت شكل من أشكال الطاقة ينتج عن اهتزاز الأجسام. الأصوات منها العالية كصوت الطائرة ومنها المنخفضة كالهمس.",
+                example: "عندما تضرب على الطبلة يهتز غشاؤها فنسمع الصوت."
+              },
+              {
+                icon: "💡",
+                title: "الضوء والأجسام الشفافة",
+                text: "الضوء يساعدنا على رؤية الأشياء، والشمس هي مصدر الضوء الرئيسي. الأجسام الشفافة كالزجاج تسمح بمرور الضوء، والمعتمة كالخشب لا تسمح.",
+                example: "نرى الشارع من نافذة الصف لأن زجاج النافذة جسم شفاف."
+              }
+            ],
+            game: {
+              title: "شفاف أم معتم؟ 🔦",
+              instruction: "هل يسمح هذا الجسم بمرور الضوء؟",
+              buckets: [
+                { id: "clear", label: "🪟 شفاف (يمرر الضوء)" },
+                { id: "opaque", label: "🚪 معتم (يحجب الضوء)" }
+              ],
+              items: [
+                { emoji: "👓", name: "عدسات النظارة الزجاجية", target: "clear" },
+                { emoji: "🪵", name: "باب خشبي", target: "opaque" },
+                { emoji: "💧", name: "الماء الصافي", target: "clear" },
+                { emoji: "🧱", name: "جدار طابوق", target: "opaque" }
+              ]
+            },
+            quiz: [
+              {
+                q: "كيف ينشأ الصوت؟",
+                options: ["من سكون الأجسام", "من اهتزاز الأجسام", "من الظلام"],
+                answer: 1
+              },
+              {
+                q: "أي من الأجسام التالية يسمح بمرور الضوء من خلاله؟",
+                options: ["الزجاج الصافي", "الكتاب", "الخشب"],
+                answer: 0
+              }
+            ]
+          },
+          {
+            id: "u4c2",
+            title: "الفصل الثامن: المغناطيس",
+            lessons: [
+              {
+                icon: "🧲",
+                title: "ما يجذبه المغناطيس",
+                text: "المغناطيس يجذب الأشياء المصنوعة من الحديد مثل المسامير والمشابك، ولا يجذب الخشب والبلاستيك والزجاج.",
+                example: "إذا سقطت دبابيس حديدية على الأرض، نجمعها بسرعة بالمغناطيس!"
+              },
+              {
+                icon: "🧭",
+                title: "أقطاب المغناطيس",
+                text: "للمغناطيس قطبان: شمالي (N) وجنوبي (S). الأقطاب المتشابهة تتنافر (تتباعد)، والأقطاب المختلفة تتجاذب (تتقارب).",
+                example: "تتركز قوة جذب المغناطيس عند طرفيه (القطبين)."
+              }
+            ],
+            game: {
+              title: "تحدي المغناطيس العجيب 🧲",
+              instruction: "هل يجذب المغناطيس هذه المادة؟",
+              buckets: [
+                { id: "attract", label: "🧲 ينجذب للمغناطيس" },
+                { id: "no", label: "🚫 لا ينجذب" }
+              ],
+              items: [
+                { emoji: "📎", name: "مشبك ورق حديدي", target: "attract" },
+                { emoji: "🧸", name: "دمية قطنية", target: "no" },
+                { emoji: "🔑", name: "مفتاح حديدي", target: "attract" },
+                { emoji: "🥤", name: "كوب بلاستيكي", target: "no" }
+              ]
+            },
+            quiz: [
+              {
+                q: "أي مادة من المواد التالية يجذبها المغناطيس؟",
+                options: ["الخشب", "الحديد", "البلاستيك"],
+                answer: 1
+              },
+              {
+                q: "ماذا يحدث عند تقريب قطب شمالي من قطب شمالي آخر؟",
+                options: ["يتجاذبان", "يتنافران", "ينصهران"],
+                answer: 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: "الوحدة الخامسة: الأرض والكون",
+        desc: "ننطلق في رحلة إلى الفضاء ونتعرف على الليل والنهار والفصول",
+        emoji: "🚀",
+        color: "#f3e8ff",
+        accent: "#9333ea",
+        medal: { icon: "🧑‍🚀", name: "رائد الفضاء" },
+        chapters: [
+          {
+            id: "u5c1",
+            title: "الفصل التاسع: الفضاء",
+            lessons: [
+              {
+                icon: "☀️",
+                title: "الشمس والنجوم",
+                text: "الشمس نجم كبير مضيء يمد الأرض بالضوء والحرارة. النجوم أجسام مضيئة نراها صغيرة في الليل لأنها بعيدة جداً عنا.",
+                example: "تشرق الشمس صباحاً فتضيء مدننا وتدفئنا."
+              },
+              {
+                icon: "🌙",
+                title: "القمر وأطواره",
+                text: "القمر جسم صخري يدور حول الأرض ويعكس ضوء الشمس. يتغير شكله الظاهري خلال الشهر فيكون هلالاً ثم بدراً.",
+                example: "نراقب الهلال في السماء لمعرفة بداية شهر رمضان المبارك والعيد."
+              }
+            ],
+            game: {
+              title: "مستكشف السماء والفضاء 🔭",
+              instruction: "صنّف كل جرم سماوي حسب صفته:",
+              buckets: [
+                { id: "star", label: "✨ مضيء بنفسه (نجم)" },
+                { id: "reflect", label: "🌑 يعكس ضوء الشمس" }
+              ],
+              items: [
+                { emoji: "☀️", name: "الشمس", target: "star" },
+                { emoji: "🌕", name: "القمر البدر", target: "reflect" },
+                { emoji: "⭐", name: "النجوم البعيدة", target: "star" },
+                { emoji: "🌍", name: "كوكب الأرض", target: "reflect" }
+              ]
+            },
+            quiz: [
+              {
+                q: "من أين يحصل القمر على ضوئه؟",
+                options: ["مضيء بنفسه", "يعكس ضوء الشمس", "من مصابيح الأرض"],
+                answer: 1
+              },
+              {
+                q: "لماذا تبدو النجوم صغيرة جداً في السماء؟",
+                options: ["لأنها بحجم الكرة", "لأنها بعيدة جداً عن الأرض", "لأنها منطفئة"],
+                answer: 1
+              }
+            ]
+          },
+          {
+            id: "u5c2",
+            title: "الفصل العاشر: الفلك (الليل والنهار والفصول)",
+            lessons: [
+              {
+                icon: "🌓",
+                title: "الليل والنهار",
+                text: "تدور الأرض حول نفسها مرة واحدة كل 24 ساعة، فينتج عن ذلك تعاقب الليل والنهار. الجزء المواجه للشمس يكون نهاراً.",
+                example: "عندما يكون الوقت نهاراً في العراق، يكون ليلاً في الجانب الآخر من الأرض."
+              },
+              {
+                icon: "🌸",
+                title: "الفصول الأربعة",
+                text: "تدور الأرض حول الشمس مرة واحدة في السنة، فتحدث الفصول الأربعة: الشتاء، الربيع، الصيف، والخريف.",
+                example: "في فصل الربيع تتفتح الأزهار وتخضر الحدائق في العراق."
+              }
+            ],
+            game: {
+              title: "لعبة الفصول الأربعة 🌦️",
+              instruction: "اربط الحدث بالفصل المناسب:",
+              buckets: [
+                { id: "winter", label: "☔ الشتاء" },
+                { id: "spring", label: "🌸 الربيع" },
+                { id: "summer", label: "☀️ الصيف" }
+              ],
+              items: [
+                { emoji: "🧥", name: "نرتدي الملابس الصوفية الثقيلة", target: "winter" },
+                { emoji: "🌷", name: "تتفتح الأزهار ويعتدل الجو", target: "spring" },
+                { emoji: "🍉", name: "ترتفع الحرارة ونأكل الرقي البارد", target: "summer" },
+                { emoji: "🌧️", name: "تتساقط الأمطار بكثرة", target: "winter" }
+              ]
+            },
+            quiz: [
+              {
+                q: "ماذا ينتج عن دوران الأرض حول نفسها؟",
+                options: ["الفصول الأربعة", "الليل والنهار", "خسوف القمر"],
+                answer: 1
+              },
+              {
+                q: "كم فصلاً في السنة الواحدة؟",
+                options: ["فصلان", "أربعة فصول", "ستة فصول"],
+                answer: 1
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // ==========================================
+    // 2. AUDIO ENGINE (WEB AUDIO + ARABIC TTS)
+    // ==========================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        initAudioCtx();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'success') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+          osc.start(now);
+          osc.stop(now + 0.4);
+        } else if (type === 'error') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(160, now + 0.25);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === 'fanfare') {
+          const notes = [523.25, 659.25, 783.99, 1046.50];
+          notes.forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + i * 0.12);
+            g.gain.setValueAtTime(0.22, now + i * 0.12);
+            g.gain.exponentialRampToValueAtTime(0.01, now + i * 0.12 + 0.35);
+            o.start(now + i * 0.12);
+            o.stop(now + i * 0.12 + 0.35);
+          });
+        }
+      } catch (e) {
+        console.warn("AudioCtx error:", e);
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('soundToggleBtn');
+      if (soundEnabled) {
+        btn.classList.add('active-sound');
+        btn.innerHTML = '🔊 الصوت: يعمل';
+        playTone('click');
+      } else {
+        btn.classList.remove('active-sound');
+        btn.innerHTML = '🔇 الصوت: مكتوم';
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+    }
+
+    function testAudio() {
+      soundEnabled = true;
+      const btn = document.getElementById('soundToggleBtn');
+      btn.classList.add('active-sound');
+      btn.innerHTML = '🔊 الصوت: يعمل';
+      playTone('fanfare');
+      showToast('🔔 ممتاز! المؤثرات الصوتية تعمل بنجاح');
+    }
+
+    function speakArabic(text, btnEl) {
+      if (!soundEnabled) {
+        showToast('🔇 يرجى تفعيل الصوت من الأعلى أولاً');
+        return;
+      }
+      playTone('click');
+
+      if (!('speechSynthesis' in window)) {
+        showToast('ℹ️ متصفحك لا يدعم القراءة الصوتية التلقائية');
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      document.querySelectorAll('.btn-speak').forEach(b => {
+        b.classList.remove('speaking');
+        b.innerHTML = '🔊 اقرأ لي';
+      });
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices();
+      const arVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('ar'));
+      if (arVoice) {
+        utterance.voice = arVoice;
+      }
+      utterance.lang = 'ar-SA';
+      utterance.rate = 0.92;
+      utterance.pitch = 1.05;
+
+      if (btnEl) {
+        btnEl.classList.add('speaking');
+        btnEl.innerHTML = '🗣️ جاري القراءة...';
+      }
+
+      utterance.onend = () => {
+        if (btnEl) {
+          btnEl.classList.remove('speaking');
+          btnEl.innerHTML = '🔊 اقرأ لي';
+        }
+      };
+
+      utterance.onerror = () => {
+        if (btnEl) {
+          btnEl.classList.remove('speaking');
+          btnEl.innerHTML = '🔊 اقرأ لي';
+        }
+        showToast('💡 ملاحظة: تأكد من تفعيل حزمة الصوت العربي في إعدادات جهازك');
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        t.classList.add('hidden');
+      }, 3200);
+    }
+
+    // ==========================================
+    // 3. STATE & PROGRESS PERSISTENCE
+    // ==========================================
+    let state = {
+      stars: 0,
+      completedChapters: []
+    };
+
+    try {
+      const saved = localStorage.getItem('iraq_science_g2_v1');
+      if (saved) state = JSON.parse(saved);
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem('iraq_science_g2_v1', JSON.stringify(state));
+      } catch (e) {}
+      renderHeaderAndProgress();
+    }
+
+    function renderHeaderAndProgress() {
+      document.getElementById('starsCount').textContent = state.stars;
+      const totalChapters = 10;
+      const doneCount = state.completedChapters.length;
+      document.getElementById('progressText').textContent = `${doneCount} / ${totalChapters} فصول مكتملة`;
+      document.getElementById('progressFill').style.width = `${(doneCount / totalChapters) * 100}%`;
+
+      const badgesRow = document.getElementById('badgesRow');
+      badgesRow.innerHTML = '';
+      curriculum.forEach(unit => {
+        const unitDone = unit.chapters.every(ch => state.completedChapters.includes(ch.id));
+        const div = document.createElement('div');
+        div.className = `medal ${unitDone ? 'unlocked' : ''}`;
+        div.innerHTML = `
+          <span class="medal-icon">${unitDone ? unit.medal.icon : '🔒'}</span>
+          <span class="medal-name">${unit.medal.name}</span>
+        `;
+        badgesRow.appendChild(div);
+      });
+    }
+
+    // ==========================================
+    // 4. HOME VIEW RENDERING
+    // ==========================================
+    function renderHome() {
+      renderHeaderAndProgress();
+      const grid = document.getElementById('unitsGrid');
+      grid.innerHTML = '';
+
+      curriculum.forEach(unit => {
+        const card = document.createElement('div');
+        card.className = 'unit-card';
+        card.style.borderBottomColor = unit.accent;
+
+        let chaptersHTML = '';
+        unit.chapters.forEach(ch => {
+          const isDone = state.completedChapters.includes(ch.id);
+          chaptersHTML += `
+            <button class="chapter-btn ${isDone ? 'completed' : ''}" onclick="openChapter('${ch.id}')">
+              <span>${ch.title}</span>
+              <span>${isDone ? '✅ مكتمل' : 'ابدأ ⬅️'}</span>
+            </button>
+          `;
+        });
+
+        card.innerHTML = `
+          <div>
+            <span class="unit-badge" style="background:${unit.color}; color:${unit.accent}">
+              ${unit.chapters.length} فصول تفاعلية
+            </span>
+            <div class="unit-header">
+              <div class="unit-emoji" style="background:${unit.color}">${unit.emoji}</div>
+              <div class="unit-info">
+                <h3>${unit.title}</h3>
+                <p>${unit.desc}</p>
+              </div>
+            </div>
+          </div>
+          <div class="chapters-list">${chaptersHTML}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function goHome() {
+      playTone('click');
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('chapterView').classList.add('hidden');
+      document.getElementById('homeView').classList.remove('hidden');
+      renderHome();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 5. CHAPTER VIEW (LEARN + GAME + QUIZ)
+    // ==========================================
+    let currentChapter = null;
+    let gameIndex = 0;
+    let gameScore = 0;
+    let quizIndex = 0;
+    let quizScore = 0;
+
+    function openChapter(chapterId) {
+      playTone('click');
+      for (const u of curriculum) {
+        const found = u.chapters.find(c => c.id === chapterId);
+        if (found) {
+          currentChapter = found;
+          break;
+        }
+      }
+      if (!currentChapter) return;
+
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('chapterView').classList.remove('hidden');
+      document.getElementById('chapterHeaderTitle').textContent = currentChapter.title;
+
+      switchTab('learn');
+      renderLessons();
+      resetActivities();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTab(tab) {
+      playTone('click');
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      const learnTab = document.getElementById('tabLearn');
+      const playTab = document.getElementById('tabPlay');
+      const learnSec = document.getElementById('learnSection');
+      const playSec = document.getElementById('playSection');
+
+      if (tab === 'learn') {
+        learnTab.classList.add('active');
+        playTab.classList.remove('active');
+        learnSec.classList.remove('hidden');
+        playSec.classList.add('hidden');
+      } else {
+        playTab.classList.add('active');
+        learnTab.classList.remove('active');
+        playSec.classList.remove('hidden');
+        learnSec.classList.add('hidden');
+        renderPlaySection();
+      }
+    }
+
+    function renderLessons() {
+      const container = document.getElementById('learnSection');
+      container.innerHTML = '';
+
+      currentChapter.lessons.forEach(lesson => {
+        const fullSpeech = `${lesson.title}. ${lesson.text}. مثال من بيئتنا: ${lesson.example}`;
+        const card = document.createElement('div');
+        card.className = 'lesson-card';
+        card.innerHTML = `
+          <div class="lesson-top">
+            <div class="lesson-title-wrap">
+              <div class="lesson-icon">${lesson.icon}</div>
+              <h3>${lesson.title}</h3>
+            </div>
+            <button class="btn-speak" onclick='speakArabic(${JSON.stringify(fullSpeech)}, this)'>
+              🔊 اقرأ لي
+            </button>
+          </div>
+          <p class="lesson-text">${lesson.text}</p>
+          <div class="iraq-example">
+            <span>🇮🇶</span>
+            <span>${lesson.example}</span>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      const nextBtn = document.createElement('button');
+      nextBtn.className = 'btn-primary-large';
+      nextBtn.innerHTML = '🎮 رائع! انتقل الآن إلى الألعاب والاختبار';
+      nextBtn.onclick = () => switchTab('play');
+      container.appendChild(nextBtn);
+    }
+
+    function resetActivities() {
+      gameIndex = 0;
+      gameScore = 0;
+      quizIndex = 0;
+      quizScore = 0;
+    }
+
+    function renderPlaySection() {
+      const container = document.getElementById('playSection');
+      container.innerHTML = '';
+
+      // PART 1: SORTING GAME
+      const game = currentChapter.game;
+      const gameBox = document.createElement('div');
+      gameBox.className = 'activity-box';
+
+      if (gameIndex < game.items.length) {
+        const item = game.items[gameIndex];
+        let bucketsHTML = '';
+        game.buckets.forEach(b => {
+          bucketsHTML += `
+            <button class="bucket-btn" onclick="handleSort('${b.id}')">
+              <span>${b.label}</span>
+            </button>
+          `;
+        });
+
+        gameBox.innerHTML = `
+          <div class="activity-header">
+            <h3>${game.title}</h3>
+            <p style="margin:0; color:var(--text-muted); font-weight:700;">
+              ${game.instruction} (${gameIndex + 1} من ${game.items.length})
+            </p>
+          </div>
+          <div class="sorting-item-card">
+            <span class="sorting-emoji">${item.emoji}</span>
+            <div class="sorting-label">${item.name}</div>
+          </div>
+          <div class="buckets-grid">${bucketsHTML}</div>
+          <div id="gameFeedback"></div>
+        `;
+      } else {
+        gameBox.innerHTML = `
+          <div class="activity-header">
+            <h3>🎉 أحسنت! أنهيت اللعبة التفاعلية</h3>
+            <p style="font-weight:800; color:var(--success); font-size:1.1rem;">
+              حصلت على ${gameScore} من ${game.items.length} نقاط!
+            </p>
+          </div>
+        `;
+      }
+      container.appendChild(gameBox);
+
+      // PART 2: QUICK QUIZ
+      const quiz = currentChapter.quiz;
+      const quizBox = document.createElement('div');
+      quizBox.className = 'activity-box';
+
+      if (quizIndex < quiz.length) {
+        const qObj = quiz[quizIndex];
+        let optsHTML = '';
+        qObj.options.forEach((opt, idx) => {
+          optsHTML += `
+            <button class="option-btn" id="opt_${idx}" onclick="handleQuiz(${idx})">
+              <span>${opt}</span>
+              <span>⚪</span>
+            </button>
+          `;
+        });
+
+        quizBox.innerHTML = `
+          <div class="activity-header">
+            <h3>📝 اختبر ذكاءك (${quizIndex + 1} من ${quiz.length})</h3>
+          </div>
+          <div class="quiz-q">${qObj.q}</div>
+          <div class="options-grid">${optsHTML}</div>
+          <div id="quizFeedback"></div>
+        `;
+      } else {
+        const alreadyDone = state.completedChapters.includes(currentChapter.id);
+        quizBox.innerHTML = `
+          <div class="activity-header">
+            <h3>🌟 بطل العلوم! أكملت الفصل بنجاح</h3>
+            <p style="font-weight:800; font-size:1.1rem; color:var(--primary-dark);">
+              نتيجة الاختبار: ${quizScore} من ${quiz.length}
+            </p>
+            <p style="font-weight:700; color:#b45309;">
+              ${alreadyDone ? 'لقد حصلت على نجوم هذا الفصل مسبقاً ⭐' : 'تمت إضافة +10 نجوم ذهبية إلى رصيدك! ⭐⭐'}
+            </p>
+            <button class="btn-primary-large" onclick="goHome()">🏠 العودة لاختيار فصل جديد</button>
+          </div>
+        `;
+      }
+      container.appendChild(quizBox);
+    }
+
+    function handleSort(selectedBucket) {
+      const game = currentChapter.game;
+      const item = game.items[gameIndex];
+      const fb = document.getElementById('gameFeedback');
+
+      if (selectedBucket === item.target) {
+        playTone('success');
+        gameScore++;
+        state.stars += 2;
+        saveState();
+        fb.innerHTML = `<div class="feedback-banner" style="background:#dcfce7; color:#166534;">👏 إجابة صحيحة! +2 نجمة</div>`;
+        setTimeout(() => {
+          gameIndex++;
+          renderPlaySection();
+        }, 850);
+      } else {
+        playTone('error');
+        fb.innerHTML = `<div class="feedback-banner" style="background:#fee2e2; color:#991b1b;">🤔 حاول مرة أخرى يا بطل!</div>`;
+      }
+    }
+
+    function handleQuiz(selectedIdx) {
+      const qObj = currentChapter.quiz[quizIndex];
+      const fb = document.getElementById('quizFeedback');
+      document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+
+      const chosenBtn = document.getElementById(`opt_${selectedIdx}`);
+      const correctBtn = document.getElementById(`opt_${qObj.answer}`);
+
+      if (selectedIdx === qObj.answer) {
+        playTone('success');
+        chosenBtn.classList.add('correct');
+        chosenBtn.lastElementChild.textContent = '✅';
+        quizScore++;
+        state.stars += 3;
+        saveState();
+        fb.innerHTML = `<div class="feedback-banner" style="background:#dcfce7; color:#166534;">🌟 ممتاز! إجابة صحيحة (+3 نجوم)</div>`;
+      } else {
+        playTone('error');
+        chosenBtn.classList.add('wrong');
+        chosenBtn.lastElementChild.textContent = '❌';
+        correctBtn.classList.add('correct');
+        correctBtn.lastElementChild.textContent = '✅';
+        fb.innerHTML = `<div class="feedback-banner" style="background:#fef3c7; color:#92400e;">💡 الإجابة الصحيحة موضحة باللون الأخضر</div>`;
+      }
+
+      setTimeout(() => {
+        quizIndex++;
+        if (quizIndex >= currentChapter.quiz.length) {
+          if (!state.completedChapters.includes(currentChapter.id)) {
+            state.completedChapters.push(currentChapter.id);
+            state.stars += 10;
+            saveState();
+            playTone('fanfare');
+          }
+        }
+        renderPlaySection();
+      }, 1300);
+    }
+
+    // Initialize app on load
+    renderHome();
+  </script>
+</body>
+</html>
