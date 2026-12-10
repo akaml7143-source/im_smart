@@ -91,17 +91,13 @@ jobs:
               raise RuntimeError("Android app Gradle file is missing")
 
           gradle_text = gradle_file.read_text(encoding="utf-8")
-          gradle_text = re.sub(
-              r"(?m)^(\\s*)minSdk\\s*=\\s*flutter\\.minSdkVersion",
-              r"\\g<1>minSdk = 24",
-              gradle_text,
-              count=1,
+          gradle_text = gradle_text.replace(
+              "minSdk = flutter.minSdkVersion",
+              "minSdk = 24",
           )
-          gradle_text = re.sub(
-              r"(?m)^(\\s*)minSdkVersion\\s+flutter\\.minSdkVersion",
-              r"\\g<1>minSdkVersion 24",
-              gradle_text,
-              count=1,
+          gradle_text = gradle_text.replace(
+              "minSdkVersion flutter.minSdkVersion",
+              "minSdkVersion 24",
           )
           if "flutter.minSdkVersion" in gradle_text:
               raise RuntimeError("Could not set Android minSdk to 24")
