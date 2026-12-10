@@ -1,0 +1,89 @@
+name: Build أنا شاطر APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "assets/**"
+      - "lib/**"
+      - "pubspec.yaml"
+      - ".github/workflows/build-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android-release:
+    name: Build Android release APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v6
+
+      - name: Set up Flutter stable
+        uses: flutter-actions/setup-flutter@v4
+        with:
+          channel: stable
+          version: latest
+          cache: true
+          cache-sdk: true
+
+      - name: Generate Android project files
+        run: flutter create --platforms=android --org iq.kamil --project-name im_smart --no-pub .
+
+      - name: Configure Android app name, internet and text-to-speech
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          text = manifest.read_text(encoding="utf-8")
+
+          if "android.permission.INTERNET" not in text:
+              text = re.sub(
+                  r"(<manifest\\b[^>]*>)",
+                  r'\\1\n    <uses-permission android:name="android.permission.INTERNET" />',
+                  text,
+                  count=1,
+              )
+
+          if "<queries>" not in text:
+              text = text.replace(
+                  "<application",
+                  """<queries>
+                  <intent>
+                      <action android:name="android.intent.action.TTS_SERVICE" />
+                  </intent>
+              </queries>
+              <application""",
+                  1,
+              )
+
+          text = re.sub(r'android:label="[^"]*"', 'android:label="أنا شاطر"', text, count=1)
+          manifest.write_text(text, encoding="utf-8")
+          PY
+
+      - name: Verify the packaged HTML matches the original
+        run: cmp --silent index.html assets/index.html
+
+      - name: Get Flutter packages
+        run: flutter pub get
+
+      - name: Analyze Dart source
+        run: flutter analyze lib
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: im-smart-android-release
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
