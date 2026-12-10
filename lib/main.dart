@@ -44,7 +44,6 @@ class _ScienceHomePageState extends State<ScienceHomePage> {
   bool _pageReady = false;
   int? _activeSpeechId;
   String? _arabicTtsLanguage;
-  String? _lastTtsError;
 
   @override
   void initState() {
@@ -60,15 +59,10 @@ class _ScienceHomePageState extends State<ScienceHomePage> {
       await _tts.setVolume(1.0);
       await _tts.setSpeechRate(0.46);
       await _tts.setPitch(1.0);
-      _tts.setErrorHandler((message) {
-        _lastTtsError = message.toString();
-      });
       // Detect an Arabic voice once at startup; it is rechecked on demand
       // when the learner presses "read to me".
       await _resolveArabicLanguage();
-    } catch (error) {
-      _lastTtsError = error.toString();
-    }
+    } catch (_) {}
   }
 
   bool _isAvailableLanguageResult(dynamic value) {
@@ -114,9 +108,7 @@ class _ScienceHomePageState extends State<ScienceHomePage> {
           }
         }
       }
-    } catch (error) {
-      _lastTtsError = error.toString();
-    }
+    } catch (_) {}
 
     try {
       final dynamic languagesResult = await _tts.getLanguages;
@@ -125,9 +117,7 @@ class _ScienceHomePageState extends State<ScienceHomePage> {
           addCandidate(language);
         }
       }
-    } catch (error) {
-      _lastTtsError = error.toString();
-    }
+    } catch (_) {}
 
     // Prefer the Iraqi/Saudi/Egyptian Arabic variants, then generic Arabic.
     for (final preferred in const ['ar-IQ', 'ar-SA', 'ar-EG', 'ar']) {
@@ -176,9 +166,7 @@ class _ScienceHomePageState extends State<ScienceHomePage> {
         }
 
         return _arabicTtsLanguage;
-      } catch (error) {
-        _lastTtsError = error.toString();
-      }
+      } catch (_) {}
     }
 
     _arabicTtsLanguage = null;
@@ -267,8 +255,7 @@ class _ScienceHomePageState extends State<ScienceHomePage> {
       final result = await _tts.speak(text, focus: true);
       if (requestId != _activeSpeechId) return;
       await _sendSpeechResult(requestId, result == 1);
-    } catch (error) {
-      _lastTtsError = error.toString();
+    } catch (_) {
       final failedId = requestId ?? _activeSpeechId;
       if (failedId != null && failedId == _activeSpeechId) {
         await _sendSpeechResult(failedId, false);
