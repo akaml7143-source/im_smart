@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="color-scheme" content="light only" />
-  <title>علوم الصف الثاني الابتدائي 🇮🇶</title>
+  <title>مكتبة الصف الثاني الابتدائي 🇮🇶</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
 
@@ -43,6 +43,127 @@
       text-align: right !important;
       overflow-x: hidden !important;
       -webkit-text-size-adjust: 100%;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Intro Screen: Full viewport without scroll */
+    #introView {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      overflow: hidden !important;
+      background: linear-gradient(180deg, #dff2fe 0%, #fffbeb 52%, #fdf2f8 100%) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      padding: clamp(8px, 1.8vh, 18px) clamp(12px, 3vw, 24px) clamp(10px, 2vh, 20px) !important;
+      z-index: 200 !important;
+      user-select: none;
+    }
+
+    .intro-hero {
+      position: relative !important;
+      width: 100% !important;
+      max-width: 440px !important;
+      height: clamp(150px, 27vh, 250px) !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-shrink: 0 !important;
+    }
+
+    .intro-hero::after {
+      content: "" !important;
+      position: absolute !important;
+      inset: 0 !important;
+      background:
+        radial-gradient(ellipse 66% 72% at 50% 46%, rgba(255,255,255,0) 56%, rgba(235,246,254,0.65) 82%, rgba(223,242,254,1) 100%),
+        linear-gradient(180deg, rgba(223,242,254,0.72) 0%, rgba(223,242,254,0) 22%, rgba(255,251,235,0) 76%, rgba(255,251,235,0.96) 100%),
+        linear-gradient(90deg, rgba(223,242,254,0.92) 0%, rgba(223,242,254,0) 18%, rgba(223,242,254,0) 82%, rgba(223,242,254,0.92) 100%) !important;
+      pointer-events: none !important;
+      z-index: 2 !important;
+    }
+
+    .kid-portrait {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain !important;
+      display: block !important;
+      position: relative !important;
+      z-index: 1 !important;
+      filter: drop-shadow(0 8px 16px rgba(2, 132, 199, 0.12)) !important;
+    }
+
+    .intro-books-wrap {
+      width: 100% !important;
+      max-width: 680px !important;
+      flex: 1 !important;
+      min-height: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      gap: clamp(6px, 1.1vh, 12px) !important;
+      z-index: 3 !important;
+    }
+
+    .books-grid-8 {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: clamp(7px, 1.2vh, 12px) clamp(8px, 2vw, 14px) !important;
+      width: 100% !important;
+    }
+
+    .book-tile {
+      border: 2px solid rgba(255, 255, 255, 0.9) !important;
+      background: rgba(255, 255, 255, 0.92) !important;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: clamp(14px, 2.2vh, 20px) !important;
+      padding: clamp(7px, 1.2vh, 13px) clamp(10px, 2.2vw, 16px) !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: clamp(8px, 1.8vw, 12px) !important;
+      cursor: pointer;
+      text-align: right !important;
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.06), 0 3px 0 #cbd5e1 !important;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.15s ease !important;
+      min-height: 0 !important;
+    }
+
+    .book-tile:hover {
+      transform: translateY(-2px);
+      border-color: #38bdf8 !important;
+    }
+
+    .book-tile:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06) !important;
+    }
+
+    .book-tile-icon {
+      width: clamp(32px, 4.6vh, 44px) !important;
+      height: clamp(32px, 4.6vh, 44px) !important;
+      border-radius: clamp(10px, 1.5vh, 14px) !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      font-size: clamp(1.15rem, 2.4vh, 1.65rem) !important;
+      flex-shrink: 0 !important;
+    }
+
+    .book-tile-name {
+      font-size: clamp(0.84rem, 1.95vh, 1.08rem) !important;
+      font-weight: 900 !important;
+      color: #1e293b !important;
+      line-height: 1.2 !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
     }
 
     /* Header */
@@ -166,6 +287,8 @@
       display: flex !important;
       justify-content: space-between !important;
       align-items: center !important;
+      gap: 10px !important;
+      flex-wrap: wrap !important;
       margin-bottom: 10px !important;
       font-weight: 800 !important;
       font-size: 1rem !important;
@@ -192,37 +315,48 @@
       gap: 10px !important;
       margin-top: 14px !important;
       overflow-x: auto !important;
-      padding-bottom: 4px !important;
+      padding: 4px 2px 8px !important;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
     }
 
     .medal {
-      flex: 1 !important;
-      min-width: 110px !important;
+      flex: 0 0 calc((100% - 20px) / 3) !important;
+      min-width: 96px !important;
       background: #f8fafc !important;
       border: 2px dashed #cbd5e1 !important;
       border-radius: 16px !important;
-      padding: 8px !important;
+      padding: 8px 6px !important;
       text-align: center !important;
       opacity: 0.55;
       transition: all 0.3s;
+      scroll-snap-align: start;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
     }
 
     .medal.unlocked {
       opacity: 1 !important;
       background: #fefce8 !important;
       border: 2px solid #facc15 !important;
-      transform: scale(1.02);
+      transform: scale(1.01);
     }
 
     .medal-icon {
       font-size: 1.6rem !important;
       display: block !important;
+      line-height: 1.2 !important;
     }
 
     .medal-name {
-      font-size: 0.75rem !important;
+      font-size: 0.74rem !important;
       font-weight: 800 !important;
       color: #1e293b !important;
+      line-height: 1.35 !important;
+      margin-top: 3px !important;
+      word-break: break-word !important;
     }
 
     /* Units Grid */
@@ -252,6 +386,7 @@
       display: flex !important;
       flex-direction: column !important;
       justify-content: space-between !important;
+      gap: 14px !important;
     }
 
     .unit-card:hover {
@@ -271,14 +406,14 @@
     .unit-header {
       display: flex !important;
       align-items: center !important;
-      gap: 14px !important;
-      margin-bottom: 14px !important;
+      gap: 12px !important;
+      margin-bottom: 4px !important;
     }
 
     .unit-emoji {
-      font-size: 2.6rem !important;
-      width: 64px !important;
-      height: 64px !important;
+      font-size: 2.3rem !important;
+      width: 58px !important;
+      height: 58px !important;
       border-radius: 20px !important;
       display: flex !important;
       align-items: center !important;
@@ -286,11 +421,17 @@
       flex-shrink: 0 !important;
     }
 
+    .unit-info {
+      min-width: 0 !important;
+      flex: 1 !important;
+    }
+
     .unit-info h3 {
       margin: 0 !important;
-      font-size: 1.2rem !important;
+      font-size: 1.15rem !important;
       font-weight: 900 !important;
       color: #1e293b !important;
+      line-height: 1.35 !important;
     }
 
     .unit-info p {
@@ -298,12 +439,14 @@
       font-size: 0.85rem !important;
       color: #64748b !important;
       font-weight: 600 !important;
+      line-height: 1.5 !important;
     }
 
     .chapters-list {
       display: flex !important;
       flex-direction: column !important;
       gap: 10px !important;
+      margin-top: 2px !important;
     }
 
     .chapter-btn {
@@ -315,12 +458,25 @@
       display: flex !important;
       justify-content: space-between !important;
       align-items: center !important;
+      gap: 10px !important;
       cursor: pointer;
       font-weight: 800 !important;
-      font-size: 0.95rem !important;
+      font-size: 0.92rem !important;
       color: #1e293b !important;
       transition: all 0.15s;
       text-align: right !important;
+      line-height: 1.45 !important;
+    }
+
+    .chapter-btn > span:first-child {
+      flex: 1 !important;
+      min-width: 0 !important;
+    }
+
+    .chapter-btn > span:last-child {
+      flex-shrink: 0 !important;
+      white-space: nowrap !important;
+      font-size: 0.85rem !important;
     }
 
     .chapter-btn:hover {
@@ -334,10 +490,6 @@
     }
 
     /* Chapter View */
-    .hidden {
-      display: none !important;
-    }
-
     .back-bar {
       display: flex !important;
       justify-content: space-between !important;
@@ -411,6 +563,7 @@
       justify-content: space-between !important;
       align-items: flex-start !important;
       gap: 12px !important;
+      flex-wrap: wrap !important;
       margin-bottom: 10px !important;
     }
 
@@ -418,6 +571,8 @@
       display: flex !important;
       align-items: center !important;
       gap: 12px !important;
+      flex: 1 !important;
+      min-width: 180px !important;
     }
 
     .lesson-icon {
@@ -650,67 +805,212 @@
       text-align: center !important;
       max-width: 90% !important;
     }
+
+    @media (max-width: 520px) {
+      header {
+        padding: 10px 14px !important;
+      }
+
+      .brand-icon {
+        width: 42px !important;
+        height: 42px !important;
+        font-size: 1.7rem !important;
+      }
+
+      .brand-title h1 {
+        font-size: 1.1rem !important;
+      }
+
+      .container {
+        padding: 16px 12px 52px !important;
+      }
+
+      .progress-card,
+      .unit-card,
+      .lesson-card,
+      .activity-box {
+        padding: 16px !important;
+      }
+
+      .medal {
+        flex: 0 0 calc((100% - 16px) / 3) !important;
+        min-width: 86px !important;
+        padding: 7px 4px !important;
+      }
+
+      .medal-name {
+        font-size: 0.68rem !important;
+      }
+
+      .unit-emoji {
+        width: 52px !important;
+        height: 52px !important;
+        font-size: 2rem !important;
+      }
+
+      .unit-info h3 {
+        font-size: 1.05rem !important;
+      }
+
+      .chapter-btn {
+        padding: 11px 12px !important;
+        font-size: 0.88rem !important;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="brand" onclick="goHome()">
-      <div class="brand-icon">🔬</div>
-      <div class="brand-title">
-        <h1>العلوم الممتعة 🇮🇶</h1>
-        <span>الصف الثاني الابتدائي - المنهج الكامل</span>
-      </div>
+  <!-- INTRO SCREEN: FULL SCREEN NO SCROLL -->
+  <section id="introView" aria-label="مقدمة التطبيق">
+    <div class="intro-hero">
+      <svg class="kid-portrait" viewBox="0 0 360 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="تلميذ الصف الثاني الابتدائي">
+        <defs>
+          <radialGradient id="bgGlow" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+            <stop offset="68%" stop-color="#e0f2fe" stop-opacity="0.65" />
+            <stop offset="100%" stop-color="#dff2fe" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#f6c8a8" />
+            <stop offset="100%" stop-color="#e5aa84" />
+          </linearGradient>
+          <linearGradient id="hairGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#2c2420" />
+            <stop offset="100%" stop-color="#14100e" />
+          </linearGradient>
+          <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="100%" stop-color="#f1f5f9" />
+          </linearGradient>
+          <linearGradient id="tieGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#1e293b" />
+            <stop offset="100%" stop-color="#0f172a" />
+          </linearGradient>
+        </defs>
+
+        <ellipse cx="180" cy="125" rx="165" ry="118" fill="url(#bgGlow)" />
+
+        <!-- School Backpack Straps -->
+        <path d="M114 148 Q98 182 104 248 L136 248 Q132 192 142 152 Z" fill="#1e293b" />
+        <path d="M246 148 Q262 182 256 248 L224 248 Q228 192 218 152 Z" fill="#1e293b" />
+        <rect x="103" y="198" width="18" height="14" rx="4" fill="#334155" />
+        <rect x="239" y="198" width="18" height="14" rx="4" fill="#334155" />
+
+        <!-- Shoulders & White School Shirt -->
+        <path d="M56 250 Q66 175 136 152 L224 152 Q294 175 304 250 Z" fill="url(#shirtGrad)" />
+
+        <!-- Collar -->
+        <polygon points="154,150 180,176 144,174" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+        <polygon points="206,150 180,176 216,174" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+        <!-- Dark Tie -->
+        <polygon points="172,164 188,164 184,177 176,177" fill="url(#tieGrad)" />
+        <polygon points="176,177 184,177 190,236 180,248 170,236" fill="url(#tieGrad)" />
+
+        <!-- Pocket Detail -->
+        <path d="M206 196 H244 V230 Q244 236 238 236 H212 Q206 236 206 230 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+
+        <!-- Neck -->
+        <rect x="163" y="128" width="34" height="28" rx="12" fill="url(#skinGrad)" />
+
+        <!-- Ears -->
+        <ellipse cx="123" cy="96" rx="10" ry="16" fill="#eab38d" />
+        <ellipse cx="237" cy="96" rx="10" ry="16" fill="#eab38d" />
+
+        <!-- Head -->
+        <path d="M126 78 Q126 32 180 32 Q234 32 234 78 Q234 136 180 142 Q126 136 126 78 Z" fill="url(#skinGrad)" />
+
+        <!-- Eyebrows -->
+        <path d="M144 76 Q156 71 168 75" stroke="#2c2420" stroke-width="3.2" stroke-linecap="round" fill="none" />
+        <path d="M192 75 Q204 71 216 76" stroke="#2c2420" stroke-width="3.2" stroke-linecap="round" fill="none" />
+
+        <!-- Eyes -->
+        <ellipse cx="156" cy="87" rx="9" ry="7.5" fill="#ffffff" />
+        <circle cx="157" cy="87.5" r="5.2" fill="#231916" />
+        <circle cx="155" cy="85.5" r="1.8" fill="#ffffff" />
+
+        <ellipse cx="204" cy="87" rx="9" ry="7.5" fill="#ffffff" />
+        <circle cx="203" cy="87.5" r="5.2" fill="#231916" />
+        <circle cx="201" cy="85.5" r="1.8" fill="#ffffff" />
+
+        <!-- Nose & Gentle Expression -->
+        <path d="M180 88 Q177 101 182 105" stroke="#c98a63" stroke-width="2.4" stroke-linecap="round" fill="none" />
+        <path d="M169 118 Q180 123 191 118" stroke="#b96e58" stroke-width="2.8" stroke-linecap="round" fill="none" />
+
+        <!-- Straight Bowl Haircut -->
+        <path d="M121 82 Q119 24 180 22 Q241 24 239 82 Q232 62 222 57 L216 71 L208 56 L195 70 L180 55 L165 70 L152 56 L144 71 L138 57 Q128 62 121 82 Z" fill="url(#hairGrad)" />
+      </svg>
     </div>
 
-    <div class="header-controls">
-      <button class="btn-icon" onclick="testAudio()" title="اختبار الصوت">
-        🔔 اختبار الصوت
-      </button>
-      <button id="soundToggleBtn" class="btn-icon active-sound" onclick="toggleSound()">
-        🔊 الصوت: يعمل
-      </button>
-      <div class="pill-badge">
-        ⭐ <span id="starsCount">0</span> نجمة
-      </div>
+    <div class="intro-books-wrap">
+      <div class="books-grid-8" id="introBooksGrid"></div>
     </div>
-  </header>
+  </section>
 
-  <div class="container">
-    <!-- HOME VIEW -->
-    <div id="homeView">
-      <div class="progress-card">
-        <div class="progress-header">
-          <span>🏆 رحلتك في كتاب العلوم</span>
-          <span id="progressText">0 / 10 فصول مكتملة</span>
+  <!-- MAIN APP SHELL -->
+  <div id="appShell" class="hidden">
+    <header>
+      <div class="brand" onclick="goHome()">
+        <div class="brand-icon" id="headerBookIcon">🔬</div>
+        <div class="brand-title">
+          <h1 id="headerBookTitle">العلوم الممتعة 🇮🇶</h1>
+          <span id="headerBookSubtitle">الصف الثاني الابتدائي - المنهج الكامل</span>
         </div>
-        <div class="progress-bar-bg">
-          <div id="progressFill" class="progress-bar-fill"></div>
+      </div>
+
+      <div class="header-controls">
+        <button class="btn-icon" onclick="openIntro()" title="شاشة الكتب">
+          📚 الكتب
+        </button>
+        <button class="btn-icon" onclick="testAudio()" title="اختبار الصوت">
+          🔔 اختبار الصوت
+        </button>
+        <button id="soundToggleBtn" class="btn-icon active-sound" onclick="toggleSound()">
+          🔊 الصوت: يعمل
+        </button>
+        <div class="pill-badge">
+          ⭐ <span id="starsCount">0</span> نجمة
         </div>
-        <div class="badges-row" id="badgesRow"></div>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- HOME VIEW -->
+      <div id="homeView">
+        <div class="progress-card">
+          <div class="progress-header">
+            <span id="progressHeading">🏆 رحلتك في كتاب العلوم</span>
+            <span id="progressText">0 / 10 فصول مكتملة</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div id="progressFill" class="progress-bar-fill"></div>
+          </div>
+          <div class="badges-row" id="badgesRow"></div>
+        </div>
+
+        <h2 class="section-title" id="unitsSectionTitle">📚 وحدات الكتاب الخمس</h2>
+        <div class="units-grid" id="unitsGrid"></div>
       </div>
 
-      <h2 class="section-title">📚 وحدات الكتاب الخمس</h2>
-      <div class="units-grid" id="unitsGrid"></div>
-    </div>
+      <!-- CHAPTER VIEW -->
+      <div id="chapterView" class="hidden">
+        <div class="back-bar">
+          <button class="btn-back" onclick="goHome()">➡️ العودة للوحدات</button>
+          <div id="chapterHeaderTitle" style="font-weight: 900; font-size: 1.1rem; color: #0369a1;"></div>
+        </div>
 
-    <!-- CHAPTER VIEW -->
-    <div id="chapterView" class="hidden">
-      <div class="back-bar">
-        <button class="btn-back" onclick="goHome()">➡️ العودة للوحدات</button>
-        <div id="chapterHeaderTitle" style="font-weight: 900; font-size: 1.1rem; color: #0369a1;"></div>
+        <div class="tabs">
+          <button id="tabLearn" class="tab-btn active" onclick="switchTab('learn')">📖 الشرح الممتع</button>
+          <button id="tabPlay" class="tab-btn" onclick="switchTab('play')">🎮 العب واختبر نفسك</button>
+        </div>
+
+        <!-- LEARN TAB -->
+        <div id="learnSection"></div>
+
+        <!-- PLAY TAB -->
+        <div id="playSection" class="hidden"></div>
       </div>
-
-      <div class="tabs">
-        <button id="tabLearn" class="tab-btn active" onclick="switchTab('learn')">📖 الشرح الممتع</button>
-        <button id="tabPlay" class="tab-btn" onclick="switchTab('play')">🎮 العب واختبر نفسك</button>
-      </div>
-
-      <!-- LEARN TAB -->
-      <div id="learnSection"></div>
-
-      <!-- PLAY TAB -->
-      <div id="playSection" class="hidden"></div>
     </div>
   </div>
 
@@ -718,507 +1018,921 @@
 
   <script>
     // ==========================================
-    // 1. CURRICULUM DATA (ALL 5 UNITS, 10 CHAPTERS)
+    // 1. ALL 8 BOOKS DATA (UNIFIED STRUCTURE)
     // ==========================================
-    const curriculum = [
+    const booksCatalog = [
       {
-        id: 1,
-        title: "الوحدة الأولى: جسم الإنسان وصحته",
-        desc: "نتعرف على أعضائنا الداخلية وكيف نحافظ على صحتنا",
-        emoji: "🫀",
-        color: "#fee2e2",
-        accent: "#ef4444",
-        medal: { icon: "🩺", name: "الطبيب الصغير" },
-        chapters: [
+        id: "science",
+        name: "العلوم",
+        appTitle: "العلوم الممتعة 🇮🇶",
+        subtitle: "الصف الثاني الابتدائي - المنهج الكامل",
+        journeyLabel: "🏆 رحلتك في كتاب العلوم",
+        unitsHeading: "📚 وحدات الكتاب الخمس",
+        icon: "🔬",
+        badgeBg: "#e0f2fe",
+        badgeColor: "#0284c7",
+        units: [
           {
-            id: "u1c1",
-            title: "الفصل الأول: أعضاء في جسم الإنسان",
-            lessons: [
+            id: 1,
+            title: "الوحدة الأولى: جسم الإنسان وصحته",
+            desc: "نتعرف على أعضائنا الداخلية وكيف نحافظ على صحتنا",
+            emoji: "🫀",
+            color: "#fee2e2",
+            accent: "#ef4444",
+            medal: { icon: "🩺", name: "الطبيب الصغير" },
+            chapters: [
               {
-                icon: "🫀",
-                title: "القلب",
-                text: "القلب عضو عضلي بحجم قبضة اليد، يقع في الجهة اليسرى من الصدر. ينبض القلب باستمرار ليضخ الدم إلى جميع أجزاء الجسم.",
-                example: "ضع يدك على صدرك الآن! ستشعر بنبضات قلبك (دق.. دق) خاصة بعد الركض في ساحة المدرسة."
+                id: "sci_u1c1",
+                title: "الفصل الأول: أعضاء في جسم الإنسان",
+                lessons: [
+                  {
+                    icon: "🫀",
+                    title: "القلب",
+                    text: "القلب عضو عضلي بحجم قبضة اليد، يقع في الجهة اليسرى من الصدر. ينبض القلب باستمرار ليضخ الدم إلى جميع أجزاء الجسم.",
+                    example: "ضع يدك على صدرك الآن! ستشعر بنبضات قلبك (دق.. دق) خاصة بعد الركض في ساحة المدرسة."
+                  },
+                  {
+                    icon: "🫁",
+                    title: "الرئتان",
+                    text: "الرئتان عضوان إسفنجيان داخل القفص الصدري، وظيفتهما التنفس. يدخل الهواء النقي في الشهيق ويخرج في الزفير.",
+                    example: "عندما نستنشق الهواء النقي في حدائق بغداد أو بساتين النخيل، تمتلئ رئتانا بالأوكسجين."
+                  },
+                  {
+                    icon: "🍽️",
+                    title: "المعدة",
+                    text: "المعدة عضو يشبه الكيس، تستقبل الطعام الذي نأكله وتقوم بهضمه وتحويله إلى مواد بسيطة يستفيد منها جسمنا.",
+                    example: "مضغ الطعام جيداً بالأسنان يساعد المعدة على هضم وجبة الغداء بسهولة."
+                  }
+                ],
+                game: {
+                  title: "لعبة وظائف الأعضاء 🎯",
+                  instruction: "اختر العضو المسؤول عن كل وظيفة:",
+                  buckets: [
+                    { id: "heart", label: "🫀 القلب" },
+                    { id: "lungs", label: "🫁 الرئتان" },
+                    { id: "stomach", label: "🍽️ المعدة" }
+                  ],
+                  items: [
+                    { emoji: "🩸", name: "يضخ الدم إلى الجسم", target: "heart" },
+                    { emoji: "💨", name: "تساعدنا على التنفس", target: "lungs" },
+                    { emoji: "🍎", name: "تهضم الطعام الذي نأكله", target: "stomach" },
+                    { emoji: "✊", name: "حجمه بحجم قبضة اليد", target: "heart" }
+                  ]
+                },
+                quiz: [
+                  { q: "ما العضو الذي يضخ الدم إلى جميع أجزاء الجسم؟", options: ["المعدة", "القلب", "الرئتان"], answer: 1 },
+                  { q: "ماذا نسمي عملية دخول الهواء إلى الرئتين؟", options: ["الشهيق", "الهضم", "النبض"], answer: 0 }
+                ]
               },
               {
-                icon: "🫁",
-                title: "الرئتان",
-                text: "الرئتان عضوان إسفنجيان داخل القفص الصدري، وظيفتهما التنفس. يدخل الهواء النقي في الشهيق ويخرج في الزفير.",
-                example: "عندما نستنشق الهواء النقي في حدائق بغداد أو بساتين النخيل، تمتلئ رئتانا بالأوكسجين."
-              },
-              {
-                icon: "🍽️",
-                title: "المعدة",
-                text: "المعدة عضو يشبه الكيس، تستقبل الطعام الذي نأكله وتقوم بهضمه وتحويله إلى مواد بسيطة يستفيد منها جسمنا.",
-                example: "مضغ الطعام جيداً بالأسنان يساعد المعدة على هضم وجبة الغداء بسهولة."
-              }
-            ],
-            game: {
-              title: "لعبة وظائف الأعضاء 🎯",
-              instruction: "اختر العضو المسؤول عن كل وظيفة:",
-              buckets: [
-                { id: "heart", label: "🫀 القلب" },
-                { id: "lungs", label: "🫁 الرئتان" },
-                { id: "stomach", label: "🍽️ المعدة" }
-              ],
-              items: [
-                { emoji: "🩸", name: "يضخ الدم إلى الجسم", target: "heart" },
-                { emoji: "💨", name: "تساعدنا على التنفس", target: "lungs" },
-                { emoji: "🍎", name: "تهضم الطعام الذي نأكله", target: "stomach" },
-                { emoji: "✊", name: "حجمه بحجم قبضة اليد", target: "heart" }
-              ]
-            },
-            quiz: [
-              {
-                q: "ما العضو الذي يضخ الدم إلى جميع أجزاء الجسم؟",
-                options: ["المعدة", "القلب", "الرئتان"],
-                answer: 1
-              },
-              {
-                q: "ماذا نسمي عملية دخول الهواء إلى الرئتين؟",
-                options: ["الشهيق", "الهضم", "النبض"],
-                answer: 0
+                id: "sci_u1c2",
+                title: "الفصل الثاني: الحفاظ على صحة الجسم",
+                lessons: [
+                  {
+                    icon: "🧼",
+                    title: "النظافة والوقاية",
+                    text: "نحافظ على صحتنا بغسل اليدين بالماء والصابون قبل الأكل وبعده، وتنظيف الأسنان بالفرشاة والمعجون لحمايتها من التسوس.",
+                    example: "غسل اليدين بعد اللعب يمنع الجراثيم من دخول أجسامنا."
+                  },
+                  {
+                    icon: "🥗",
+                    title: "الغذاء الصحي والنوم",
+                    text: "يحتاج جسمنا إلى الغذاء الصحي مثل الفواكه والخضراوات والحليب والبيض، وإلى النوم المبكر لمدة 8 ساعات يومياً.",
+                    example: "التمر العراقي والحليب وجبة فطور رائعة تمنحك النشاط والتركيز في الصف!"
+                  }
+                ],
+                game: {
+                  title: "لعبة العادات الصحية 🦸‍♂️",
+                  instruction: "صنّف السلوك إلى صحي أو غير صحي:",
+                  buckets: [
+                    { id: "good", label: "✅ عادة صحية" },
+                    { id: "bad", label: "❌ عادة غير صحية" }
+                  ],
+                  items: [
+                    { emoji: "🪥", name: "تنظيف الأسنان يومياً", target: "good" },
+                    { emoji: "🍭", name: "الإكثار من الحلويات", target: "bad" },
+                    { emoji: "😴", name: "النوم المبكر", target: "good" },
+                    { emoji: "📱", name: "السهر الطويل أمام الشاشات", target: "bad" }
+                  ]
+                },
+                quiz: [
+                  { q: "كم ساعة تقريباً يحتاج الطفل للنوم يومياً؟", options: ["ساعتين فقط", "8 ساعات", "15 ساعة"], answer: 1 },
+                  { q: "أي من الأطعمة التالية يعد غذاءً صحياً؟", options: ["المشروبات الغازية", "الفواكه والحليب", "الرقائق المقلية"], answer: 1 }
+                ]
               }
             ]
           },
           {
-            id: "u1c2",
-            title: "الفصل الثاني: الحفاظ على صحة الجسم",
-            lessons: [
+            id: 2,
+            title: "الوحدة الثانية: الكائنات الحية وبيئاتها",
+            desc: "نتعرف على البيئة اليابسة والمائية وتكيف الكائنات الحية",
+            emoji: "🌴",
+            color: "#dcfce7",
+            accent: "#10b981",
+            medal: { icon: "🌿", name: "صديق البيئة" },
+            chapters: [
               {
-                icon: "🧼",
-                title: "النظافة والوقاية",
-                text: "نحافظ على صحتنا بغسل اليدين بالماء والصابون قبل الأكل وبعده، وتنظيف الأسنان بالفرشاة والمعجون لحمايتها من التسوس.",
-                example: "غسل اليدين بعد اللعب يمنع الجراثيم من دخول أجسامنا."
+                id: "sci_u2c1",
+                title: "الفصل الثالث: البيئة اليابسة والبيئة المائية",
+                lessons: [
+                  {
+                    icon: "🏜️",
+                    title: "البيئة اليابسة",
+                    text: "البيئة اليابسة مكان تعيش فيه الكائنات الحية على الأرض، وتشمل الصحراء والغابات والمراعي والجبال.",
+                    example: "النخيل والجمال تعيش في البيئة اليابسة في العراق."
+                  },
+                  {
+                    icon: "🌊",
+                    title: "البيئة المائية",
+                    text: "البيئة المائية مكان تعيش فيه الكائنات الحية في الماء، وتشمل الأنهار والبحار والأهوار والبحيرات.",
+                    example: "نهرا دجلة والفرات وأهوار الجنوب بيئات مائية عذبة تعيش فيها الأسماك والطيور."
+                  }
+                ],
+                game: {
+                  title: "أين يعيش كل كائن؟ 🌍",
+                  instruction: "ضع كل كائن في بيئته المناسبة:",
+                  buckets: [
+                    { id: "land", label: "🏜️ البيئة اليابسة" },
+                    { id: "water", label: "🌊 البيئة المائية" }
+                  ],
+                  items: [
+                    { emoji: "🐪", name: "الجمل", target: "land" },
+                    { emoji: "🐟", name: "السمكة", target: "water" },
+                    { emoji: "🌴", name: "شجرة النخيل", target: "land" },
+                    { emoji: "🐋", name: "الحوت", target: "water" }
+                  ]
+                },
+                quiz: [
+                  { q: "تُعد الأنهار والأهوار في العراق من:", options: ["البيئة اليابسة", "البيئة المائية", "الفضاء"], answer: 1 },
+                  { q: "أي من هذه البيئات تعد بيئة يابسة؟", options: ["البحر", "الصحراء", "البحيرة"], answer: 1 }
+                ]
               },
               {
-                icon: "🥗",
-                title: "الغذاء الصحي والنوم",
-                text: "يحتاج جسمنا إلى الغذاء الصحي مثل الفواكه والخضراوات والحليب والبيض، وإلى النوم المبكر لمدة 8 ساعات يومياً.",
-                example: "التمر العراقي والحليب وجبة فطور رائعة تمنحك النشاط والتركيز في الصف!"
+                id: "sci_u2c2",
+                title: "الفصل الرابع: تكيف الكائنات الحية للعيش في البيئة",
+                lessons: [
+                  {
+                    icon: "🐫",
+                    title: "تكيف الحيوانات",
+                    text: "التكيف هو خاصية تساعد الكائن الحي على العيش في بيئته. للجمل خف عريض يمنعه من الغوص في الرمال، وللأسماك زعانف وخياشيم.",
+                    example: "البط في الأهوار له أقدام مسطحة تساعده على السباحة."
+                  },
+                  {
+                    icon: "🌵",
+                    title: "تكيف النباتات",
+                    text: "نباتات الصحراء مثل الصبار لها أوراق شوكية وسيقان سميكة تخزن الماء وتقلل تبخره في الحر.",
+                    example: "نبات البردي والقصب يتكيفان للعيش في مياه الأهوار العراقية."
+                  }
+                ],
+                game: {
+                  title: "لعبة التكيف الذكي 🦎",
+                  instruction: "اختر التكيف المناسب لكل كائن:",
+                  buckets: [
+                    { id: "desert", label: "☀️ العيش في الصحراء" },
+                    { id: "swim", label: "💧 العيش في الماء" }
+                  ],
+                  items: [
+                    { emoji: "🌵", name: "أوراق شوكية تخزن الماء", target: "desert" },
+                    { emoji: "🐟", name: "الخياشيم والزعانف", target: "swim" },
+                    { emoji: "🐫", name: "الخف العريض والسنام", target: "desert" },
+                    { emoji: "🦆", name: "الأقدام المسطحة للسباحة", target: "swim" }
+                  ]
+                },
+                quiz: [
+                  { q: "ما الذي يساعد السمكة على التنفس تحت الماء؟", options: ["الرئتان", "الخياشيم", "الأجنحة"], answer: 1 },
+                  { q: "لماذا تكون أوراق نبات الصبار شوكية؟", options: ["لتقليل فقدان الماء", "لتطير في الهواء", "لتسبح في النهر"], answer: 0 }
+                ]
               }
-            ],
-            game: {
-              title: "لعبة العادات الصحية 🦸‍♂️",
-              instruction: "صنّف السلوك إلى صحي أو غير صحي:",
-              buckets: [
-                { id: "good", label: "✅ عادة صحية" },
-                { id: "bad", label: "❌ عادة غير صحية" }
-              ],
-              items: [
-                { emoji: "🪥", name: "تنظيف الأسنان يومياً", target: "good" },
-                { emoji: "🍭", name: "الإكثار من الحلويات", target: "bad" },
-                { emoji: "😴", name: "النوم المبكر", target: "good" },
-                { emoji: "📱", name: "السهر الطويل أمام الشاشات", target: "bad" }
-              ]
-            },
-            quiz: [
+            ]
+          },
+          {
+            id: 3,
+            title: "الوحدة الثالثة: المادة",
+            desc: "نكتشف حالات المادة الثلاث وكيف تتغير بالتسخين والتبريد",
+            emoji: "🧊",
+            color: "#e0f2fe",
+            accent: "#0284c7",
+            medal: { icon: "🧪", name: "الكيميائي المبدع" },
+            chapters: [
               {
-                q: "كم ساعة تقريباً يحتاج الطفل للنوم يومياً؟",
-                options: ["ساعتين فقط", "8 ساعات", "15 ساعة"],
-                answer: 1
+                id: "sci_u3c1",
+                title: "الفصل الخامس: حالات المادة",
+                lessons: [
+                  {
+                    icon: "🧱",
+                    title: "المادة الصلبة",
+                    text: "المادة الصلبة لها شكل ثابت وحجم ثابت لا يتغير عندما ننقلها من مكان إلى آخر، مثل الكتاب والقلم والحجر.",
+                    example: "حقيبتك المدرسية ومسطرتك مواد صلبة."
+                  },
+                  {
+                    icon: "🥛",
+                    title: "المادة السائلة والغازية",
+                    text: "المادة السائلة لها حجم ثابت وشكل متغير تأخذ شكل الإناء مثل الماء والعصير. أما الغازية فليس لها شكل ولا حجم ثابت مثل الهواء.",
+                    example: "الهواء داخل البالون أو كرة القدم هو مادة غازية."
+                  }
+                ],
+                game: {
+                  title: "فرز حالات المادة 🧊💧🎈",
+                  instruction: "صنّف كل شيء حسب حالته:",
+                  buckets: [
+                    { id: "solid", label: "🧱 صلبة" },
+                    { id: "liquid", label: "💧 سائلة" },
+                    { id: "gas", label: "🎈 غازية" }
+                  ],
+                  items: [
+                    { emoji: "✏️", name: "قلم رصاص", target: "solid" },
+                    { emoji: "🧃", name: "عصير برتقال", target: "liquid" },
+                    { emoji: "🎈", name: "هواء البالون", target: "gas" },
+                    { emoji: "🧊", name: "مكعب ثلج", target: "solid" }
+                  ]
+                },
+                quiz: [
+                  { q: "أي من المواد التالية تأخذ شكل الإناء الذي توضع فيه؟", options: ["الحجر", "الماء", "المفتاح"], answer: 1 },
+                  { q: "الهواء الذي نتنفسه يمثل الحالة:", options: ["الصلبة", "السائلة", "الغازية"], answer: 2 }
+                ]
               },
               {
-                q: "أي من الأطعمة التالية يعد غذاءً صحياً؟",
-                options: ["المشروبات الغازية", "الفواكه والحليب", "الرقائق المقلية"],
-                answer: 1
+                id: "sci_u3c2",
+                title: "الفصل السادس: تغيرات المادة",
+                lessons: [
+                  {
+                    icon: "☀️",
+                    title: "الانصهار والتبخر (التسخين)",
+                    text: "الانصهار هو تحول المادة من الحالة الصلبة إلى السائلة بالتسخين، والتبخر هو تحول الماء إلى بخار بالتسخين.",
+                    example: "عندما نترك قطعة زبدة أو ثلج في الشمس تنصهر وتصبح سائلة."
+                  },
+                  {
+                    icon: "❄️",
+                    title: "الانجماد والتكاثف (التبريد)",
+                    text: "الانجماد هو تحول السائل إلى صلب بالتبريد، والتكاثف هو تحول بخار الماء إلى قطرات ماء بالتبريد.",
+                    example: "الماء في مجمدة الثلاجة يتجمد ويصبح ثلجاً صلباً."
+                  }
+                ],
+                game: {
+                  title: "مختبر التسخين والتبريد 🔥❄️",
+                  instruction: "هل يحدث هذا التغير بالتسخين أم بالتبريد؟",
+                  buckets: [
+                    { id: "heat", label: "🔥 بالتسخين" },
+                    { id: "cool", label: "❄️ بالتبريد" }
+                  ],
+                  items: [
+                    { emoji: "🍦", name: "ذوبان المثلجات (الانصهار)", target: "heat" },
+                    { emoji: "🧊", name: "تحول الماء إلى ثلج (الانجماد)", target: "cool" },
+                    { emoji: "♨️", name: "غليان الماء وتبخره", target: "heat" },
+                    { emoji: "💧", name: "تكون قطرات الماء على الزجاج البارد", target: "cool" }
+                  ]
+                },
+                quiz: [
+                  { q: "تحول الثلج إلى ماء يسمى:", options: ["الانجماد", "الانصهار", "التكاثف"], answer: 1 },
+                  { q: "عندما نضع الماء في مجمدة الثلاجة يحدث له:", options: ["انجماد", "تبخر", "انصهار"], answer: 0 }
+                ]
+              }
+            ]
+          },
+          {
+            id: 4,
+            title: "الوحدة الرابعة: الطاقة والقوة",
+            desc: "نتعلم أسرار الصوت والضوء وقوة المغناطيس العجيبة",
+            emoji: "🧲",
+            color: "#fef3c7",
+            accent: "#f59e0b",
+            medal: { icon: "⚡", name: "عالم الطاقة" },
+            chapters: [
+              {
+                id: "sci_u4c1",
+                title: "الفصل السابع: الصوت والضوء",
+                lessons: [
+                  {
+                    icon: "🔔",
+                    title: "الصوت والاهتزاز",
+                    text: "الصوت شكل من أشكال الطاقة ينتج عن اهتزاز الأجسام. الأصوات منها العالية كصوت الطائرة ومنها المنخفضة كالهمس.",
+                    example: "عندما تضرب على الطبلة يهتز غشاؤها فنسمع الصوت."
+                  },
+                  {
+                    icon: "💡",
+                    title: "الضوء والأجسام الشفافة",
+                    text: "الضوء يساعدنا على رؤية الأشياء، والشمس هي مصدر الضوء الرئيسي. الأجسام الشفافة كالزجاج تسمح بمرور الضوء، والمعتمة كالخشب لا تسمح.",
+                    example: "نرى الشارع من نافذة الصف لأن زجاج النافذة جسم شفاف."
+                  }
+                ],
+                game: {
+                  title: "شفاف أم معتم؟ 🔦",
+                  instruction: "هل يسمح هذا الجسم بمرور الضوء؟",
+                  buckets: [
+                    { id: "clear", label: "🪟 شفاف (يمرر الضوء)" },
+                    { id: "opaque", label: "🚪 معتم (يحجب الضوء)" }
+                  ],
+                  items: [
+                    { emoji: "👓", name: "عدسات النظارة الزجاجية", target: "clear" },
+                    { emoji: "🪵", name: "باب خشبي", target: "opaque" },
+                    { emoji: "💧", name: "الماء الصافي", target: "clear" },
+                    { emoji: "🧱", name: "جدار طابوق", target: "opaque" }
+                  ]
+                },
+                quiz: [
+                  { q: "كيف ينشأ الصوت؟", options: ["من سكون الأجسام", "من اهتزاز الأجسام", "من الظلام"], answer: 1 },
+                  { q: "أي من الأجسام التالية يسمح بمرور الضوء من خلاله؟", options: ["الزجاج الصافي", "الكتاب", "الخشب"], answer: 0 }
+                ]
+              },
+              {
+                id: "sci_u4c2",
+                title: "الفصل الثامن: المغناطيس",
+                lessons: [
+                  {
+                    icon: "🧲",
+                    title: "ما يجذبه المغناطيس",
+                    text: "المغناطيس يجذب الأشياء المصنوعة من الحديد مثل المسامير والمشابك، ولا يجذب الخشب والبلاستيك والزجاج.",
+                    example: "إذا سقطت دبابيس حديدية على الأرض، نجمعها بسرعة بالمغناطيس!"
+                  },
+                  {
+                    icon: "🧭",
+                    title: "أقطاب المغناطيس",
+                    text: "للمغناطيس قطبان: شمالي (N) وجنوبي (S). الأقطاب المتشابهة تتنافر (تتباعد)، والأقطاب المختلفة تتجاذب (تتقارب).",
+                    example: "تتركز قوة جذب المغناطيس عند طرفيه (القطبين)."
+                  }
+                ],
+                game: {
+                  title: "تحدي المغناطيس العجيب 🧲",
+                  instruction: "هل يجذب المغناطيس هذه المادة؟",
+                  buckets: [
+                    { id: "attract", label: "🧲 ينجذب للمغناطيس" },
+                    { id: "no", label: "🚫 لا ينجذب" }
+                  ],
+                  items: [
+                    { emoji: "📎", name: "مشبك ورق حديدي", target: "attract" },
+                    { emoji: "🧸", name: "دمية قطنية", target: "no" },
+                    { emoji: "🔑", name: "مفتاح حديدي", target: "attract" },
+                    { emoji: "🥤", name: "كوب بلاستيكي", target: "no" }
+                  ]
+                },
+                quiz: [
+                  { q: "أي مادة من المواد التالية يجذبها المغناطيس؟", options: ["الخشب", "الحديد", "البلاستيك"], answer: 1 },
+                  { q: "ماذا يحدث عند تقريب قطب شمالي من قطب شمالي آخر؟", options: ["يتجاذبان", "يتنافران", "ينصهران"], answer: 1 }
+                ]
+              }
+            ]
+          },
+          {
+            id: 5,
+            title: "الوحدة الخامسة: الأرض والكون",
+            desc: "ننطلق في رحلة إلى الفضاء ونتعرف على الليل والنهار والفصول",
+            emoji: "🚀",
+            color: "#f3e8ff",
+            accent: "#9333ea",
+            medal: { icon: "🧑‍🚀", name: "رائد الفضاء" },
+            chapters: [
+              {
+                id: "sci_u5c1",
+                title: "الفصل التاسع: الفضاء",
+                lessons: [
+                  {
+                    icon: "☀️",
+                    title: "الشمس والنجوم",
+                    text: "الشمس نجم كبير مضيء يمد الأرض بالضوء والحرارة. النجوم أجسام مضيئة نراها صغيرة في الليل لأنها بعيدة جداً عنا.",
+                    example: "تشرق الشمس صباحاً فتضيء مدننا وتدفئنا."
+                  },
+                  {
+                    icon: "🌙",
+                    title: "القمر وأطواره",
+                    text: "القمر جسم صخري يدور حول الأرض ويعكس ضوء الشمس. يتغير شكله الظاهري خلال الشهر فيكون هلالاً ثم بدراً.",
+                    example: "نراقب الهلال في السماء لمعرفة بداية شهر رمضان المبارك والعيد."
+                  }
+                ],
+                game: {
+                  title: "مستكشف السماء والفضاء 🔭",
+                  instruction: "صنّف كل جرم سماوي حسب صفته:",
+                  buckets: [
+                    { id: "star", label: "✨ مضيء بنفسه (نجم)" },
+                    { id: "reflect", label: "🌑 يعكس ضوء الشمس" }
+                  ],
+                  items: [
+                    { emoji: "☀️", name: "الشمس", target: "star" },
+                    { emoji: "🌕", name: "القمر البدر", target: "reflect" },
+                    { emoji: "⭐", name: "النجوم البعيدة", target: "star" },
+                    { emoji: "🌍", name: "كوكب الأرض", target: "reflect" }
+                  ]
+                },
+                quiz: [
+                  { q: "من أين يحصل القمر على ضوئه؟", options: ["مضيء بنفسه", "يعكس ضوء الشمس", "من مصابيح الأرض"], answer: 1 },
+                  { q: "لماذا تبدو النجوم صغيرة جداً في السماء؟", options: ["لأنها بحجم الكرة", "لأنها بعيدة جداً عن الأرض", "لأنها منطفئة"], answer: 1 }
+                ]
+              },
+              {
+                id: "sci_u5c2",
+                title: "الفصل العاشر: الفلك (الليل والنهار والفصول)",
+                lessons: [
+                  {
+                    icon: "🌓",
+                    title: "الليل والنهار",
+                    text: "تدور الأرض حول نفسها مرة واحدة كل 24 ساعة، فينتج عن ذلك تعاقب الليل والنهار. الجزء المواجه للشمس يكون نهاراً.",
+                    example: "عندما يكون الوقت نهاراً في العراق، يكون ليلاً في الجانب الآخر من الأرض."
+                  },
+                  {
+                    icon: "🌸",
+                    title: "الفصول الأربعة",
+                    text: "تدور الأرض حول الشمس مرة واحدة في السنة، فتحدث الفصول الأربعة: الشتاء، الربيع، الصيف، والخريف.",
+                    example: "في فصل الربيع تتفتح الأزهار وتخضر الحدائق في العراق."
+                  }
+                ],
+                game: {
+                  title: "لعبة الفصول الأربعة 🌦️",
+                  instruction: "اربط الحدث بالفصل المناسب:",
+                  buckets: [
+                    { id: "winter", label: "☔ الشتاء" },
+                    { id: "spring", label: "🌸 الربيع" },
+                    { id: "summer", label: "☀️ الصيف" }
+                  ],
+                  items: [
+                    { emoji: "🧥", name: "نرتدي الملابس الصوفية الثقيلة", target: "winter" },
+                    { emoji: "🌷", name: "تتفتح الأزهار ويعتدل الجو", target: "spring" },
+                    { emoji: "🍉", name: "ترتفع الحرارة ونأكل الرقي البارد", target: "summer" },
+                    { emoji: "🌧️", name: "تتساقط الأمطار بكثرة", target: "winter" }
+                  ]
+                },
+                quiz: [
+                  { q: "ماذا ينتج عن دوران الأرض حول نفسها؟", options: ["الفصول الأربعة", "الليل والنهار", "خسوف القمر"], answer: 1 },
+                  { q: "كم فصلاً في السنة الواحدة؟", options: ["فصلان", "أربعة فصول", "ستة فصول"], answer: 1 }
+                ]
               }
             ]
           }
         ]
       },
       {
-        id: 2,
-        title: "الوحدة الثانية: الكائنات الحية وبيئاتها",
-        desc: "نتعرف على البيئة اليابسة والمائية وتكيف الكائنات الحية",
-        emoji: "🌴",
-        color: "#dcfce7",
-        accent: "#10b981",
-        medal: { icon: "🌿", name: "صديق البيئة" },
-        chapters: [
+        id: "reading",
+        name: "القراءة",
+        appTitle: "قراءتي الممتعة 🇮🇶",
+        subtitle: "الصف الثاني الابتدائي - القراءة والتعبير",
+        journeyLabel: "🏆 رحلتك في كتاب القراءة",
+        unitsHeading: "📚 وحدات كتاب القراءة",
+        icon: "📖",
+        badgeBg: "#fef3c7",
+        badgeColor: "#d97706",
+        units: [
           {
-            id: "u2c1",
-            title: "الفصل الثالث: البيئة اليابسة والبيئة المائية",
-            lessons: [
+            id: 1,
+            title: "الوحدة الأولى: المدرسة والأسرة",
+            desc: "نصوص قرائية عن حب المدرسة والتعاون في البيت",
+            emoji: "🏫",
+            color: "#fef3c7",
+            accent: "#d97706",
+            medal: { icon: "✍️", name: "قارئ مجتهد" },
+            chapters: [
               {
-                icon: "🏜️",
-                title: "البيئة اليابسة",
-                text: "البيئة اليابسة مكان تعيش فيه الكائنات الحية على الأرض، وتشمل الصحراء والغابات والمراعي والجبال.",
-                example: "النخيل والجمال تعيش في البيئة اليابسة في العراق."
+                id: "rd_u1c1",
+                title: "الفصل الأول: أنا وأصدقائي في المدرسة",
+                lessons: [
+                  {
+                    icon: "🎒",
+                    title: "صباح المدرسة",
+                    text: "أستيقظ مبكراً وأرتب حقيبتي وكتبي، ثم أودّع أهلي وأذهب إلى المدرسة مسروراً لأتعلم وألتقي بأصدقائي.",
+                    example: "في صفنا نتعاون ونحترم معلمنا ونحافظ على نظافة مقاعدنا."
+                  },
+                  {
+                    icon: "🤝",
+                    title: "تعاون الأصدقاء",
+                    text: "الصديق الحقيقي يساعد صديقه وقت الحاجة، ويشاركه اللعب والكتب بهدوء ومحبة.",
+                    example: "عندما نشارك الكرة أو الألوان في ساحة المدرسة يعم الفرح."
+                  }
+                ],
+                game: {
+                  title: "فرز سلوك التلميذ 🎒",
+                  instruction: "صنّف العبارة حسب سلوك التلميذ:",
+                  buckets: [
+                    { id: "polite", label: "🌟 سلوك جميل" },
+                    { id: "rude", label: "⚠️ يحتاج تصحيح" }
+                  ],
+                  items: [
+                    { emoji: "📚", name: "المحافظة على نظافة الكتاب", target: "polite" },
+                    { emoji: "🗑️", name: "رمي الأوراق على الأرض", target: "rude" },
+                    { emoji: "🙋‍♂️", name: "رفع اليد قبل الكلام", target: "polite" }
+                  ]
+                },
+                quiz: [
+                  { q: "كيف نتعامل مع أصدقائنا في المدرسة؟", options: ["بالتعاون والمحبة", "بالخصام", "بتجاهلهم"], answer: 0 },
+                  { q: "ماذا نفعل قبل الإجابة في الصف؟", options: ["نرفع أيدينا بهدوء", "نصرخ عالياً", "نخرج من الصف"], answer: 0 }
+                ]
               },
               {
-                icon: "🌊",
-                title: "البيئة المائية",
-                text: "البيئة المائية مكان تعيش فيه الكائنات الحية في الماء، وتشمل الأنهار والبحار والأهوار والبحيرات.",
-                example: "نهرا دجلة والفرات وأهوار الجنوب بيئات مائية عذبة تعيش فيها الأسماك والطيور."
-              }
-            ],
-            game: {
-              title: "أين يعيش كل كائن؟ 🌍",
-              instruction: "ضع كل كائن في بيئته المناسبة:",
-              buckets: [
-                { id: "land", label: "🏜️ البيئة اليابسة" },
-                { id: "water", label: "🌊 البيئة المائية" }
-              ],
-              items: [
-                { emoji: "🐪", name: "الجمل", target: "land" },
-                { emoji: "🐟", name: "السمكة", target: "water" },
-                { emoji: "🌴", name: "شجرة النخيل", target: "land" },
-                { emoji: "🐋", name: "الحوت", target: "water" }
-              ]
-            },
-            quiz: [
-              {
-                q: "تُعد الأنهار والأهوار في العراق من:",
-                options: ["البيئة اليابسة", "البيئة المائية", "الفضاء"],
-                answer: 1
-              },
-              {
-                q: "أي من هذه البيئات تعد بيئة يابسة؟",
-                options: ["البحر", "الصحراء", "البحيرة"],
-                answer: 1
+                id: "rd_u1c2",
+                title: "الفصل الثاني: أسرتي الجميلة",
+                lessons: [
+                  {
+                    icon: "🏡",
+                    title: "الدفء العائلي",
+                    text: "الأسرة هي مصدر الحنان والأمان. نساعد والديْنا في ترتيب المنزل ونستمع لنصائحهما.",
+                    example: "نجلس معاً في المساء ونتبادل الأحاديث الجميلة."
+                  }
+                ],
+                game: {
+                  title: "مساعدة الأهل في البيت 🏡",
+                  instruction: "اختر العمل المنزلي المناسب:",
+                  buckets: [
+                    { id: "home", label: "🏠 داخل البيت" },
+                    { id: "school", label: "🏫 في المدرسة" }
+                  ],
+                  items: [
+                    { emoji: "🛏️", name: "ترتيب الفراش بعد الاستيقاظ", target: "home" },
+                    { emoji: " chalkboard", name: "الانتباه لشرح المعلم", target: "school" }
+                  ]
+                },
+                quiz: [
+                  { q: "كيف نعبّر عن محبتنا لوالدينا؟", options: ["بطاعتهما ومساعدتهما", "بإهمال دروسنا", "بعدم الاستماع لهما"], answer: 0 }
+                ]
               }
             ]
           },
           {
-            id: "u2c2",
-            title: "الفصل الرابع: تكيف الكائنات الحية للعيش في البيئة",
-            lessons: [
+            id: 2,
+            title: "الوحدة الثانية: وطني والطبيعة",
+            desc: "نصوص عن جمال العراق والربيع والرفق بالحيوان",
+            emoji: "🌾",
+            color: "#dcfce7",
+            accent: "#059669",
+            medal: { icon: "📜", name: "أديب صغير" },
+            chapters: [
               {
-                icon: "🐫",
-                title: "تكيف الحيوانات",
-                text: "التكيف هو خاصية تساعد الكائن الحي على العيش في بيئته. للجمل خف عريض يمنعه من الغوص في الرمال، وللأسماك زعانف وخياشيم.",
-                example: "البط في الأهوار له أقدام مسطحة تساعده على السباحة."
-              },
-              {
-                icon: "🌵",
-                title: "تكيف النباتات",
-                text: "نباتات الصحراء مثل الصبار لها أوراق شوكية وسيقان سميكة تخزن الماء وتقلل تبخره في الحر.",
-                example: "نبات البردي والقصب يتكيفان للعيش في مياه الأهوار العراقية."
-              }
-            ],
-            game: {
-              title: "لعبة التكيف الذكي 🦎",
-              instruction: "اختر التكيف المناسب لكل كائن:",
-              buckets: [
-                { id: "desert", label: "☀️ العيش في الصحراء" },
-                { id: "swim", label: "💧 العيش في الماء" }
-              ],
-              items: [
-                { emoji: "🌵", name: "أوراق شوكية تخزن الماء", target: "desert" },
-                { emoji: "🐟", name: "الخياشيم والزعانف", target: "swim" },
-                { emoji: "🐫", name: "الخف العريض والسنام", target: "desert" },
-                { emoji: "🦆", name: "الأقدام المسطحة للسباحة", target: "swim" }
-              ]
-            },
-            quiz: [
-              {
-                q: "ما الذي يساعد السمكة على التنفس تحت الماء؟",
-                options: ["الرئتان", "الخياشيم", "الأجنحة"],
-                answer: 1
-              },
-              {
-                q: "لماذا تكون أوراق نبات الصبار شوكية؟",
-                options: ["لتقليل فقدان الماء", "لتطير في الهواء", "لتسبح في النهر"],
-                answer: 0
+                id: "rd_u2c1",
+                title: "الفصل الثالث: بلادي الجميلة",
+                lessons: [
+                  {
+                    icon: "🏛️",
+                    title: "أرض النهرين",
+                    text: "وطني العراق غني بنخيله وأنهاره وحضارته العريقة، وفيه مدن جميلة مثل بغداد والبصرة والموصل وأربيل.",
+                    example: "نحافظ على شجرة النخيل لأنها رمز العطاء في أرضنا."
+                  }
+                ],
+                game: {
+                  title: "رموز من بلادي 🇮🇶",
+                  instruction: "صنّف العنصر حسب ارتباطه بالطبيعة والوطن:",
+                  buckets: [
+                    { id: "nature", label: "🌴 طبيعة بلادي" },
+                    { id: "care", label: "💚 حماية البيئة" }
+                  ],
+                  items: [
+                    { emoji: "🌴", name: "النخلة العراقية", target: "nature" },
+                    { emoji: "💧", name: "عدم إسراف الماء", target: "care" }
+                  ]
+                },
+                quiz: [
+                  { q: "من الأنهار المشهورة في العراق:", options: ["دجلة والفرات", "النيل", "الأمازون"], answer: 0 }
+                ]
               }
             ]
           }
         ]
       },
       {
-        id: 3,
-        title: "الوحدة الثالثة: المادة",
-        desc: "نكتشف حالات المادة الثلاث وكيف تتغير بالتسخين والتبريد",
-        emoji: "🧊",
-        color: "#e0f2fe",
-        accent: "#0284c7",
-        medal: { icon: "🧪", name: "الكيميائي المبدع" },
-        chapters: [
+        id: "math",
+        name: "الرياضيات",
+        appTitle: "الرياضيات الممتعة 🇮🇶",
+        subtitle: "الصف الثاني الابتدائي - الأعداد والعمليات",
+        journeyLabel: "🏆 رحلتك في كتاب الرياضيات",
+        unitsHeading: "📚 وحدات كتاب الرياضيات",
+        icon: "🔢",
+        badgeBg: "#ede9fe",
+        badgeColor: "#7c3aed",
+        units: [
           {
-            id: "u3c1",
-            title: "الفصل الخامس: حالات المادة",
-            lessons: [
+            id: 1,
+            title: "الوحدة الأولى: الأعداد حتى 999 والقيمة المكانية",
+            desc: "نتعلم قراءة الأعداد وكتابتها والمراتب",
+            emoji: "🧮",
+            color: "#ede9fe",
+            accent: "#7c3aed",
+            medal: { icon: "🏅", name: "عالم الأرقام" },
+            chapters: [
               {
-                icon: "🧱",
-                title: "المادة الصلبة",
-                text: "المادة الصلبة لها شكل ثابت وحجم ثابت لا يتغير عندما ننقلها من مكان إلى آخر، مثل الكتاب والقلم والحجر.",
-                example: "حقيبتك المدرسية ومسطرتك مواد صلبة."
-              },
-              {
-                icon: "🥛",
-                title: "المادة السائلة والغازية",
-                text: "المادة السائلة لها حجم ثابت وشكل متغير تأخذ شكل الإناء مثل الماء والعصير. أما الغازية فليس لها شكل ولا حجم ثابت مثل الهواء.",
-                example: "الهواء داخل البالون أو كرة القدم هو مادة غازية."
-              }
-            ],
-            game: {
-              title: "فرز حالات المادة 🧊💧🎈",
-              instruction: "صنّف كل شيء حسب حالته:",
-              buckets: [
-                { id: "solid", label: "🧱 صلبة" },
-                { id: "liquid", label: "💧 سائلة" },
-                { id: "gas", label: "🎈 غازية" }
-              ],
-              items: [
-                { emoji: "✏️", name: "قلم رصاص", target: "solid" },
-                { emoji: "🧃", name: "عصير برتقال", target: "liquid" },
-                { emoji: "🎈", name: "هواء البالون", target: "gas" },
-                { emoji: "🧊", name: "مكعب ثلج", target: "solid" }
-              ]
-            },
-            quiz: [
-              {
-                q: "أي من المواد التالية تأخذ شكل الإناء الذي توضع فيه؟",
-                options: ["الحجر", "الماء", "المفتاح"],
-                answer: 1
-              },
-              {
-                q: "الهواء الذي نتنفسه يمثل الحالة:",
-                options: ["الصلبة", "السائلة", "الغازية"],
-                answer: 2
+                id: "mt_u1c1",
+                title: "الفصل الأول: المئات والقيمة المكانية",
+                lessons: [
+                  {
+                    icon: "💯",
+                    title: "الآحاد والعشرات والمئات",
+                    text: "يتكون العدد المكون من ثلاثة أرقام من آحاد وعشرات ومئات. في العدد 245 نجد 5 آحاد و4 عشرات و2 مئات.",
+                    example: "10 عشرات تساوي مئة واحدة (100)."
+                  }
+                ],
+                game: {
+                  title: "رتّب المرتبة الصحيحة 🧮",
+                  instruction: "اختر القيمة المكانية الصحيحة للرقم 7 في العدد 732:",
+                  buckets: [
+                    { id: "hundreds", label: "💯 700 (مئات)" },
+                    { id: "tens", label: "🔟 70 (عشرات)" },
+                    { id: "ones", label: "1️⃣ 7 (آحاد)" }
+                  ],
+                  items: [
+                    { emoji: "7️⃣", name: "الرقم 7 في العدد 732", target: "hundreds" },
+                    { emoji: "3️⃣", name: "الرقم 3 في العدد 732", target: "tens" },
+                    { emoji: "2️⃣", name: "الرقم 2 في العدد 732", target: "ones" }
+                  ]
+                },
+                quiz: [
+                  { q: "ما قيمة الرقم 5 في العدد 154؟", options: ["5", "50", "500"], answer: 1 },
+                  { q: "كم عشرة توجد في العدد 300؟", options: ["3 عشرات", "30 عشرة", "100 عشرة"], answer: 1 }
+                ]
               }
             ]
           },
           {
-            id: "u3c2",
-            title: "الفصل السادس: تغيرات المادة",
-            lessons: [
+            id: 2,
+            title: "الوحدة الثانية: الجمع والطرح والقياس",
+            desc: "نجمع ونطرح بسهولة ونتعرف على الأشكال والقياس",
+            emoji: "➕",
+            color: "#e0f2fe",
+            accent: "#0284c7",
+            medal: { icon: "📐", name: "حاسب ماهر" },
+            chapters: [
               {
-                icon: "☀️",
-                title: "الانصهار والتبخر (التسخين)",
-                text: "الانصهار هو تحول المادة من الحالة الصلبة إلى السائلة بالتسخين، والتبخر هو تحول الماء إلى بخار بالتسخين.",
-                example: "عندما نترك قطعة زبدة أو ثلج في الشمس تنصهر وتصبح سائلة."
-              },
-              {
-                icon: "❄️",
-                title: "الانجماد والتكاثف (التبريد)",
-                text: "الانجماد هو تحول السائل إلى صلب بالتبريد، والتكاثف هو تحول بخار الماء إلى قطرات ماء بالتبريد.",
-                example: "الماء في مجمدة الثلاجة يتجمد ويصبح ثلجاً صلباً."
-              }
-            ],
-            game: {              title: "مختبر التسخين والتبريد 🔥❄️",
-              instruction: "هل يحدث هذا التغير بالتسخين أم بالتبريد؟",
-              buckets: [
-                { id: "heat", label: "🔥 بالتسخين" },
-                { id: "cool", label: "❄️ بالتبريد" }
-              ],
-              items: [
-                { emoji: "🍦", name: "ذوبان المثلجات (الانصهار)", target: "heat" },
-                { emoji: "🧊", name: "تحول الماء إلى ثلج (الانجماد)", target: "cool" },
-                { emoji: "♨️", name: "غليان الماء وتبخره", target: "heat" },
-                { emoji: "💧", name: "تكون قطرات الماء على الزجاج البارد", target: "cool" }
-              ]
-            },
-            quiz: [
-              {
-                q: "تحول الثلج إلى ماء يسمى:",
-                options: ["الانجماد", "الانصهار", "التكاثف"],
-                answer: 1
-              },
-              {
-                q: "عندما نضع الماء في مجمدة الثلاجة يحدث له:",
-                options: ["انجماد", "تبخر", "انصهار"],
-                answer: 0
+                id: "mt_u2c1",
+                title: "الفصل الثاني: الجمع والطرح",
+                lessons: [
+                  {
+                    icon: "➕",
+                    title: "جمع الأعداد",
+                    text: "نجمع الآحاد مع الآحاد والعشرات مع العشرات والمئات مع المئات بدقة.",
+                    example: "120 + 30 = 150."
+                  }
+                ],
+                game: {
+                  title: "لعبة الناتج الصحيح ➕",
+                  instruction: "اختر الناتج الصحيح للعملية:",
+                  buckets: [
+                    { id: "n80", label: "80" },
+                    { id: "n90", label: "90" }
+                  ],
+                  items: [
+                    { emoji: "🧮", name: "50 + 30", target: "n80" },
+                    { emoji: "🔢", name: "45 + 45", target: "n90" }
+                  ]
+                },
+                quiz: [
+                  { q: "ما ناتج 60 + 25؟", options: ["75", "85", "95"], answer: 1 }
+                ]
               }
             ]
           }
         ]
       },
       {
-        id: 4,
-        title: "الوحدة الرابعة: الطاقة والقوة",
-        desc: "نتعلم أسرار الصوت والضوء وقوة المغناطيس العجيبة",
-        emoji: "🧲",
-        color: "#fef3c7",
-        accent: "#f59e0b",
-        medal: { icon: "⚡", name: "عالم الطاقة" },
-        chapters: [
+        id: "islamic",
+        name: "التربية الإسلامية",
+        appTitle: "التربية الإسلامية 🇮🇶",
+        subtitle: "الصف الثاني الابتدائي - القرآن والآداب",
+        journeyLabel: "🏆 رحلتك في التربية الإسلامية",
+        unitsHeading: "📚 وحدات التربية الإسلامية",
+        icon: "🕌",
+        badgeBg: "#d1fae5",
+        badgeColor: "#047857",
+        units: [
           {
-            id: "u4c1",
-            title: "الفصل السابع: الصوت والضوء",
-            lessons: [
+            id: 1,
+            title: "الوحدة الأولى: القرآن الكريم والعبادات",
+            desc: "نتعلم السور القصيرة وآداب الصلاة والوضوء",
+            emoji: "📿",
+            color: "#d1fae5",
+            accent: "#047857",
+            medal: { icon: "🌙", name: "نور الإيمان" },
+            chapters: [
               {
-                icon: "🔔",
-                title: "الصوت والاهتزاز",
-                text: "الصوت شكل من أشكال الطاقة ينتج عن اهتزاز الأجسام. الأصوات منها العالية كصوت الطائرة ومنها المنخفضة كالهمس.",
-                example: "عندما تضرب على الطبلة يهتز غشاؤها فنسمع الصوت."
-              },
-              {
-                icon: "💡",
-                title: "الضوء والأجسام الشفافة",
-                text: "الضوء يساعدنا على رؤية الأشياء، والشمس هي مصدر الضوء الرئيسي. الأجسام الشفافة كالزجاج تسمح بمرور الضوء، والمعتمة كالخشب لا تسمح.",
-                example: "نرى الشارع من نافذة الصف لأن زجاج النافذة جسم شفاف."
-              }
-            ],
-            game: {
-              title: "شفاف أم معتم؟ 🔦",
-              instruction: "هل يسمح هذا الجسم بمرور الضوء؟",
-              buckets: [
-                { id: "clear", label: "🪟 شفاف (يمرر الضوء)" },
-                { id: "opaque", label: "🚪 معتم (يحجب الضوء)" }
-              ],
-              items: [
-                { emoji: "👓", name: "عدسات النظارة الزجاجية", target: "clear" },
-                { emoji: "🪵", name: "باب خشبي", target: "opaque" },
-                { emoji: "💧", name: "الماء الصافي", target: "clear" },
-                { emoji: "🧱", name: "جدار طابوق", target: "opaque" }
-              ]
-            },
-            quiz: [
-              {
-                q: "كيف ينشأ الصوت؟",
-                options: ["من سكون الأجسام", "من اهتزاز الأجسام", "من الظلام"],
-                answer: 1
-              },
-              {
-                q: "أي من الأجسام التالية يسمح بمرور الضوء من خلاله؟",
-                options: ["الزجاج الصافي", "الكتاب", "الخشب"],
-                answer: 0
-              }
-            ]
-          },
-          {
-            id: "u4c2",
-            title: "الفصل الثامن: المغناطيس",
-            lessons: [
-              {
-                icon: "🧲",
-                title: "ما يجذبه المغناطيس",
-                text: "المغناطيس يجذب الأشياء المصنوعة من الحديد مثل المسامير والمشابك، ولا يجذب الخشب والبلاستيك والزجاج.",
-                example: "إذا سقطت دبابيس حديدية على الأرض، نجمعها بسرعة بالمغناطيس!"
-              },
-              {
-                icon: "🧭",
-                title: "أقطاب المغناطيس",
-                text: "للمغناطيس قطبان: شمالي (N) وجنوبي (S). الأقطاب المتشابهة تتنافر (تتباعد)، والأقطاب المختلفة تتجاذب (تتقارب).",
-                example: "تتركز قوة جذب المغناطيس عند طرفيه (القطبين)."
-              }
-            ],
-            game: {
-              title: "تحدي المغناطيس العجيب 🧲",
-              instruction: "هل يجذب المغناطيس هذه المادة؟",
-              buckets: [
-                { id: "attract", label: "🧲 ينجذب للمغناطيس" },
-                { id: "no", label: "🚫 لا ينجذب" }
-              ],
-              items: [
-                { emoji: "📎", name: "مشبك ورق حديدي", target: "attract" },
-                { emoji: "🧸", name: "دمية قطنية", target: "no" },
-                { emoji: "🔑", name: "مفتاح حديدي", target: "attract" },
-                { emoji: "🥤", name: "كوب بلاستيكي", target: "no" }
-              ]
-            },
-            quiz: [
-              {
-                q: "أي مادة من المواد التالية يجذبها المغناطيس؟",
-                options: ["الخشب", "الحديد", "البلاستيك"],
-                answer: 1
-              },
-              {
-                q: "ماذا يحدث عند تقريب قطب شمالي من قطب شمالي آخر؟",
-                options: ["يتجاذبان", "يتنافران", "ينصهران"],
-                answer: 1
+                id: "is_u1c1",
+                title: "الفصل الأول: آداب المسلم والوضوء",
+                lessons: [
+                  {
+                    icon: "💧",
+                    title: "الوضوء والطهارة",
+                    text: "الوضوء طهارة ونظافة يستعد بها المسلم للصلاة، ونبدأ فيه بقول: بسم الله الرحمن الرحيم، ولا نسرف في الماء.",
+                    example: "نغلق صنبور الماء عند عدم الحاجة أثناء الوضوء."
+                  }
+                ],
+                game: {
+                  title: "آداب الوضوء والصلاة 🕌",
+                  instruction: "صنّف العبارة حسب أدب المسلم:",
+                  buckets: [
+                    { id: "adab", label: "✨ أدب جميل" },
+                    { id: "avoid", label: "🚫 تجنب الإسراف" }
+                  ],
+                  items: [
+                    { emoji: "📖", name: "التسمية في بداية الوضوء", target: "adab" },
+                    { emoji: "🚿", name: "ترك الماء مفتوحاً بلا حاجة", target: "avoid" }
+                  ]
+                },
+                quiz: [
+                  { q: "بماذا نبدأ الوضوء؟", options: ["بالتسمية (بسم الله)", "باللعب", "بالنوم"], answer: 0 }
+                ]
               }
             ]
           }
         ]
       },
       {
-        id: 5,
-        title: "الوحدة الخامسة: الأرض والكون",
-        desc: "ننطلق في رحلة إلى الفضاء ونتعرف على الليل والنهار والفصول",
-        emoji: "🚀",
-        color: "#f3e8ff",
-        accent: "#9333ea",
-        medal: { icon: "🧑‍🚀", name: "رائد الفضاء" },
-        chapters: [
+        id: "english",
+        name: "الإنكليزي",
+        appTitle: "English Fun 🇮🇶",
+        subtitle: "الصف الثاني الابتدائي - اللغة الإنكليزية",
+        journeyLabel: "🏆 رحلتك في اللغة الإنكليزية",
+        unitsHeading: "📚 وحدات اللغة الإنكليزية",
+        icon: "🔤",
+        badgeBg: "#fce7f3",
+        badgeColor: "#db2777",
+        units: [
           {
-            id: "u5c1",
-            title: "الفصل التاسع: الفضاء",
-            lessons: [
+            id: 1,
+            title: "Unit 1: Greetings, Colors & School",
+            desc: "نتعلم التحيات والألوان وأدوات الصف بالإنكليزية",
+            emoji: "🅰️",
+            color: "#fce7f3",
+            accent: "#db2777",
+            medal: { icon: "🌟", name: "English Star" },
+            chapters: [
               {
-                icon: "☀️",
-                title: "الشمس والنجوم",
-                text: "الشمس نجم كبير مضيء يمد الأرض بالضوء والحرارة. النجوم أجسام مضيئة نراها صغيرة في الليل لأنها بعيدة جداً عنا.",
-                example: "تشرق الشمس صباحاً فتضيء مدننا وتدفئنا."
-              },
-              {
-                icon: "🌙",
-                title: "القمر وأطواره",
-                text: "القمر جسم صخري يدور حول الأرض ويعكس ضوء الشمس. يتغير شكله الظاهري خلال الشهر فيكون هلالاً ثم بدراً.",
-                example: "نراقب الهلال في السماء لمعرفة بداية شهر رمضان المبارك والعيد."
-              }
-            ],
-            game: {
-              title: "مستكشف السماء والفضاء 🔭",
-              instruction: "صنّف كل جرم سماوي حسب صفته:",
-              buckets: [
-                { id: "star", label: "✨ مضيء بنفسه (نجم)" },
-                { id: "reflect", label: "🌑 يعكس ضوء الشمس" }
-              ],
-              items: [
-                { emoji: "☀️", name: "الشمس", target: "star" },
-                { emoji: "🌕", name: "القمر البدر", target: "reflect" },
-                { emoji: "⭐", name: "النجوم البعيدة", target: "star" },
-                { emoji: "🌍", name: "كوكب الأرض", target: "reflect" }
-              ]
-            },
-            quiz: [
-              {
-                q: "من أين يحصل القمر على ضوئه؟",
-                options: ["مضيء بنفسه", "يعكس ضوء الشمس", "من مصابيح الأرض"],
-                answer: 1
-              },
-              {
-                q: "لماذا تبدو النجوم صغيرة جداً في السماء؟",
-                options: ["لأنها بحجم الكرة", "لأنها بعيدة جداً عن الأرض", "لأنها منطفئة"],
-                answer: 1
+                id: "en_u1c1",
+                title: "Chapter 1: Hello & Colors",
+                lessons: [
+                  {
+                    icon: "👋",
+                    title: "Hello & Good Morning",
+                    text: "نقول Hello للتحية في أي وقت، وGood morning في الصباح الباكر.",
+                    example: "Hello! My name is Ali. Good morning!"
+                  },
+                  {
+                    icon: "🎨",
+                    title: "Basic Colors",
+                    text: "نتعرف على الألوان الأساسية: Red (أحمر)، Blue (أزرق)، Green (أخضر)، Yellow (أصفر).",
+                    example: "The sun is Yellow and the sky is Blue."
+                  }
+                ],
+                game: {
+                  title: "Match the English Word 🎨",
+                  instruction: "اختر المعنى الصحيح للكلمة الإنكليزية:",
+                  buckets: [
+                    { id: "red", label: "🔴 أحمر" },
+                    { id: "green", label: "🟢 أخضر" },
+                    { id: "hello", label: "👋 مرحباً" }
+                  ],
+                  items: [
+                    { emoji: "🍎", name: "Red", target: "red" },
+                    { emoji: "🌿", name: "Green", target: "green" },
+                    { emoji: "🗣️", name: "Hello", target: "hello" }
+                  ]
+                },
+                quiz: [
+                  { q: "ما معنى كلمة (Hello)؟", options: ["مرحباً", "شكراً", "وداعاً"], answer: 0 },
+                  { q: "ما معنى كلمة (Green)؟", options: ["أحمر", "أخضر", "أزرق"], answer: 1 }
+                ]
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        id: "art",
+        name: "التربية الفنية",
+        appTitle: "التربية الفنية 🇮🇶",
+        subtitle: "الصف الثاني الابتدائي - الرسم والألوان",
+        journeyLabel: "🏆 رحلتك في التربية الفنية",
+        unitsHeading: "📚 وحدات التربية الفنية",
+        icon: "🎨",
+        badgeBg: "#ffedd5",
+        badgeColor: "#ea580c",
+        units: [
           {
-            id: "u5c2",
-            title: "الفصل العاشر: الفلك (الليل والنهار والفصول)",
-            lessons: [
+            id: 1,
+            title: "الوحدة الأولى: الألوان والخطوط والأشكال",
+            desc: "نكتشف الألوان الأساسية والزخرفة البسيطة",
+            emoji: "🖌️",
+            color: "#ffedd5",
+            accent: "#ea580c",
+            medal: { icon: "🎨", name: "فنان صغير" },
+            chapters: [
               {
-                icon: "🌓",
-                title: "الليل والنهار",
-                text: "تدور الأرض حول نفسها مرة واحدة كل 24 ساعة، فينتج عن ذلك تعاقب الليل والنهار. الجزء المواجه للشمس يكون نهاراً.",
-                example: "عندما يكون الوقت نهاراً في العراق، يكون ليلاً في الجانب الآخر من الأرض."
-              },
-              {
-                icon: "🌸",
-                title: "الفصول الأربعة",
-                text: "تدور الأرض حول الشمس مرة واحدة في السنة، فتحدث الفصول الأربعة: الشتاء، الربيع، الصيف، والخريف.",
-                example: "في فصل الربيع تتفتح الأزهار وتخضر الحدائق في العراق."
+                id: "ar_u1c1",
+                title: "الفصل الأول: الألوان الأساسية",
+                lessons: [
+                  {
+                    icon: "🌈",
+                    title: "الألوان الجميلة",
+                    text: "الألوان تزيّن رسوماتنا وتعبّر عن أفكارنا، ونحافظ على نظافة دفاتر الرسم وأدواتنا.",
+                    example: "نلون السماء بالأزرق والأشجار بالأخضر."
+                  }
+                ],
+                game: {
+                  title: "ألوان الطبيعة 🖌️",
+                  instruction: "اختر اللون المناسب للرسمة:",
+                  buckets: [
+                    { id: "blue", label: "🔵 أزرق" },
+                    { id: "yellow", label: "🟡 أصفر" }
+                  ],
+                  items: [
+                    { emoji: "☀️", name: "شمس مشرقة", target: "yellow" },
+                    { emoji: "🌊", name: "ماء النهر", target: "blue" }
+                  ]
+                },
+                quiz: [
+                  { q: "بأي لون نلون الشمس عادةً في الرسم؟", options: ["الأصفر", "الأسود", "الرمادي"], answer: 0 }
+                ]
               }
-            ],
-            game: {
-              title: "لعبة الفصول الأربعة 🌦️",
-              instruction: "اربط الحدث بالفصل المناسب:",
-              buckets: [
-                { id: "winter", label: "☔ الشتاء" },
-                { id: "spring", label: "🌸 الربيع" },
-                { id: "summer", label: "☀️ الصيف" }
-              ],
-              items: [
-                { emoji: "🧥", name: "نرتدي الملابس الصوفية الثقيلة", target: "winter" },
-                { emoji: "🌷", name: "تتفتح الأزهار ويعتدل الجو", target: "spring" },
-                { emoji: "🍉", name: "ترتفع الحرارة ونأكل الرقي البارد", target: "summer" },
-                { emoji: "🌧️", name: "تتساقط الأمطار بكثرة", target: "winter" }
-              ]
-            },
-            quiz: [
+            ]
+          }
+        ]
+      },
+      {
+        id: "pe",
+        name: "التربية الرياضية",
+        appTitle: "التربية الرياضية 🇮🇶",
+        subtitle: "الصف الثاني الابتدائي - الحركة واللياقة",
+        journeyLabel: "🏆 رحلتك في التربية الرياضية",
+        unitsHeading: "📚 وحدات التربية الرياضية",
+        icon: "⚽",
+        badgeBg: "#e0f2fe",
+        badgeColor: "#0369a1",
+        units: [
+          {
+            id: 1,
+            title: "الوحدة الأولى: الحركات الأساسية واللعب الجماعي",
+            desc: "نتعلم المشي والركض والقفز واللعب بروح رياضية",
+            emoji: "🏃‍♂️",
+            color: "#e0f2fe",
+            accent: "#0369a1",
+            medal: { icon: "🥇", name: "بطل الرياضة" },
+            chapters: [
               {
-                q: "ماذا ينتج عن دوران الأرض حول نفسها؟",
-                options: ["الفصول الأربعة", "الليل والنهار", "خسوف القمر"],
-                answer: 1
-              },
+                id: "pe_u1c1",
+                title: "الفصل الأول: اللياقة والروح الرياضية",
+                lessons: [
+                  {
+                    icon: "⚽",
+                    title: "الرياضة والنشاط",
+                    text: "ممارسة الرياضة تقوّي أجسامنا وتنشّط عقولنا، والروح الرياضية تعني احترام القوانين وتقبّل الفوز والخسارة بابتسامة.",
+                    example: "نلعب مع زملائنا بتعاون واحترام في ساحة المدرسة."
+                  }
+                ],
+                game: {
+                  title: "الروح الرياضية 🥇",
+                  instruction: "صنّف السلوك الرياضي:",
+                  buckets: [
+                    { id: "fair", label: "🤝 روح رياضية" },
+                    { id: "unfair", label: "⛔ مخالفة القواعد" }
+                  ],
+                  items: [
+                    { emoji: "👏", name: "تهنئة الفائز بابتسامة", target: "fair" },
+                    { emoji: "🛑", name: "دفع المنافس أثناء اللعب", target: "unfair" }
+                  ]
+                },
+                quiz: [
+                  { q: "ما فائدة ممارسة الرياضة؟", options: ["تقوي الجسم وتنشط العقل", "تسبب الكسل", "تضر بالصحة"], answer: 0 }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "ethics",
+        name: "التربية الأخلاقية",
+        appTitle: "التربية الأخلاقية 🇮🇶",
+        subtitle: "الصف الثاني الابتدائي - القيم والاحترام",
+        journeyLabel: "🏆 رحلتك في التربية الأخلاقية",
+        unitsHeading: "📚 وحدات التربية الأخلاقية",
+        icon: "💛",
+        badgeBg: "#fef9c3",
+        badgeColor: "#ca8a04",
+        units: [
+          {
+            id: 1,
+            title: "الوحدة الأولى: الصدق والاحترام والأمانة",
+            desc: "نتحلى بأجمل الأخلاق في كل مكان",
+            emoji: "🤝",
+            color: "#fef9c3",
+            accent: "#ca8a04",
+            medal: { icon: "💎", name: "صاحب الخلق الرفيع" },
+            chapters: [
               {
-                q: "كم فصلاً في السنة الواحدة؟",
-                options: ["فصلان", "أربعة فصول", "ستة فصول"],
-                answer: 1
+                id: "et_u1c1",
+                title: "الفصل الأول: الصدق والأمانة",
+                lessons: [
+                  {
+                    icon: "💎",
+                    title: "الصدق يهدي إلى الخير",
+                    text: "الصدق صفة جميلة تجعل الناس يحبوننا ويثقون بنا، والأمانة تعني أن نحفظ ما يُؤتمن لدينا ونعيده لصاحبه.",
+                    example: "إذا وجدت قلماً أو لعبة ليست لك، أعدها لصاحبها أو سلّمها للمعلم."
+                  }
+                ],
+                game: {
+                  title: "ميزان الأخلاق الجميلة 💛",
+                  instruction: "اختر الصفة الأخلاقية الحسنة:",
+                  buckets: [
+                    { id: "virtue", label: "✨ خلق حسن" },
+                    { id: "mistake", label: "🔄 خطأ نبتعد عنه" }
+                  ],
+                  items: [
+                    { emoji: "🕊️", name: "قول الصدق دائماً", target: "virtue" },
+                    { emoji: "🤐", name: "إخفاء الحقيقة عند الخطأ", target: "mistake" }
+                  ]
+                },
+                quiz: [
+                  { q: "ماذا نفعل عندما نجد شيئاً ضائعاً من زميلنا؟", options: ["نعيده إليه بأمانة", "نخفيه عنا", "نرميه"], answer: 0 }
+                ]
               }
             ]
           }
@@ -1264,9 +1978,9 @@
           osc.stop(now + 0.08);
         } else if (type === 'success') {
           osc.type = 'triangle';
-          osc.frequency.setValueAtTime(523.25, now); // C5
-          osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
-          osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.1);
+          osc.frequency.setValueAtTime(783.99, now + 0.2);
           gain.gain.setValueAtTime(0.22, now);
           gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
           osc.start(now);
@@ -1398,27 +2112,40 @@
     };
 
     try {
-      const saved = localStorage.getItem('iraq_science_g2_v1');
+      const saved = localStorage.getItem('iraq_g2_all_books_v1');
       if (saved) state = JSON.parse(saved);
     } catch (e) {}
 
     function saveState() {
       try {
-        localStorage.setItem('iraq_science_g2_v1', JSON.stringify(state));
+        localStorage.setItem('iraq_g2_all_books_v1', JSON.stringify(state));
       } catch (e) {}
       renderHeaderAndProgress();
     }
 
+    let currentBook = booksCatalog[0];
+
+    function getBookChapters(book) {
+      return book.units.flatMap(u => u.chapters);
+    }
+
     function renderHeaderAndProgress() {
       document.getElementById('starsCount').textContent = state.stars;
-      const totalChapters = 10;
-      const doneCount = state.completedChapters.length;
+      document.getElementById('headerBookIcon').textContent = currentBook.icon;
+      document.getElementById('headerBookTitle').textContent = currentBook.appTitle;
+      document.getElementById('headerBookSubtitle').textContent = currentBook.subtitle;
+      document.getElementById('progressHeading').textContent = currentBook.journeyLabel;
+      document.getElementById('unitsSectionTitle').textContent = currentBook.unitsHeading;
+
+      const chapters = getBookChapters(currentBook);
+      const totalChapters = chapters.length;
+      const doneCount = chapters.filter(ch => state.completedChapters.includes(ch.id)).length;
       document.getElementById('progressText').textContent = `${doneCount} / ${totalChapters} فصول مكتملة`;
-      document.getElementById('progressFill').style.width = `${(doneCount / totalChapters) * 100}%`;
+      document.getElementById('progressFill').style.width = `${totalChapters ? (doneCount / totalChapters) * 100 : 0}%`;
 
       const badgesRow = document.getElementById('badgesRow');
       badgesRow.innerHTML = '';
-      curriculum.forEach(unit => {
+      currentBook.units.forEach(unit => {
         const unitDone = unit.chapters.every(ch => state.completedChapters.includes(ch.id));
         const div = document.createElement('div');
         div.className = `medal ${unitDone ? 'unlocked' : ''}`;
@@ -1431,14 +2158,52 @@
     }
 
     // ==========================================
-    // 4. HOME VIEW RENDERING
+    // 4. INTRO & BOOK SELECTION
+    // ==========================================
+    function renderIntroBooks() {
+      const grid = document.getElementById('introBooksGrid');
+      grid.innerHTML = '';
+      booksCatalog.forEach(book => {
+        const btn = document.createElement('button');
+        btn.className = 'book-tile';
+        btn.onclick = () => selectBook(book.id);
+        btn.innerHTML = `
+          <span class="book-tile-icon" style="background:${book.badgeBg}; color:${book.badgeColor}">${book.icon}</span>
+          <span class="book-tile-name">${book.name}</span>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function openIntro() {
+      playTone('click');
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('introView').classList.remove('hidden');
+    }
+
+    function selectBook(bookId) {
+      playTone('click');
+      const found = booksCatalog.find(b => b.id === bookId);
+      if (!found) return;
+      currentBook = found;
+      document.getElementById('introView').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      document.getElementById('chapterView').classList.add('hidden');
+      document.getElementById('homeView').classList.remove('hidden');
+      renderHome();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 5. HOME VIEW RENDERING
     // ==========================================
     function renderHome() {
       renderHeaderAndProgress();
       const grid = document.getElementById('unitsGrid');
       grid.innerHTML = '';
 
-      curriculum.forEach(unit => {
+      currentBook.units.forEach(unit => {
         const card = document.createElement('div');
         card.className = 'unit-card';
         card.style.borderBottomColor = unit.accent;
@@ -1483,7 +2248,7 @@
     }
 
     // ==========================================
-    // 5. CHAPTER VIEW (LEARN + GAME + QUIZ)
+    // 6. CHAPTER VIEW (LEARN + GAME + QUIZ)
     // ==========================================
     let currentChapter = null;
     let gameIndex = 0;
@@ -1493,7 +2258,7 @@
 
     function openChapter(chapterId) {
       playTone('click');
-      for (const u of curriculum) {
+      for (const u of currentBook.units) {
         const found = u.chapters.find(c => c.id === chapterId);
         if (found) {
           currentChapter = found;
@@ -1539,7 +2304,7 @@
       container.innerHTML = '';
 
       currentChapter.lessons.forEach(lesson => {
-        const fullSpeech = `${lesson.title}. ${lesson.text}. مثال من بيئتنا: ${lesson.example}`;
+        const fullSpeech = `${lesson.title}. ${lesson.text}. مثال: ${lesson.example}`;
         const card = document.createElement('div');
         card.className = 'lesson-card';
         card.innerHTML = `
@@ -1579,7 +2344,6 @@
       const container = document.getElementById('playSection');
       container.innerHTML = '';
 
-      // PART 1: SORTING GAME
       const game = currentChapter.game;
       const gameBox = document.createElement('div');
       gameBox.className = 'activity-box';
@@ -1621,7 +2385,6 @@
       }
       container.appendChild(gameBox);
 
-      // PART 2: QUICK QUIZ
       const quiz = currentChapter.quiz;
       const quizBox = document.createElement('div');
       quizBox.className = 'activity-box';
@@ -1650,7 +2413,7 @@
         const alreadyDone = state.completedChapters.includes(currentChapter.id);
         quizBox.innerHTML = `
           <div class="activity-header">
-            <h3>🌟 بطل العلوم! أكملت الفصل بنجاح</h3>
+            <h3>🌟 بطل! أكملت الفصل بنجاح</h3>
             <p style="font-weight:800; font-size:1.1rem; color:#0369a1;">
               نتيجة الاختبار: ${quizScore} من ${quiz.length}
             </p>
@@ -1724,8 +2487,7 @@
       }, 1300);
     }
 
-    // Initialize app on load
-    renderHome();
+    renderIntroBooks();
   </script>
 </body>
 </html>
