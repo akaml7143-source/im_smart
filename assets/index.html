@@ -2195,7 +2195,10 @@
     function renderIntroBooks() {
       const grid = document.getElementById('introBooksGrid');
       grid.innerHTML = '';
-      booksCatalog.forEach(book => {
+      const launcherOrder = ['science', 'reading', 'math', 'islamic', 'english', 'art', 'pe', 'ethics'];
+      const launcherBooks = launcherOrder.map(id => booksCatalog.find(book => book.id === id)).filter(Boolean);
+      if (launcherBooks.length !== 8) throw new Error('عدد كتب الشاشة الرئيسية غير مكتمل');
+      launcherBooks.forEach(book => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'book-tile';
@@ -2213,8 +2216,11 @@
     function openIntro() {
       playTone('click');
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      const intro = document.getElementById('introView');
+      intro.style.removeProperty('display');
+      intro.style.removeProperty('visibility');
+      intro.classList.remove('hidden');
       document.getElementById('appShell').classList.add('hidden');
-      document.getElementById('introView').classList.remove('hidden');
     }
 
     function selectBook(bookId) {
@@ -2227,7 +2233,10 @@
         }
         currentBook = found;
         currentChapter = null;
-      document.getElementById('introView').classList.add('hidden');
+      const intro = document.getElementById('introView');
+      intro.classList.add('hidden');
+      intro.style.setProperty('display', 'none', 'important');
+      intro.style.setProperty('visibility', 'hidden', 'important');
       document.getElementById('appShell').classList.remove('hidden');
       document.getElementById('chapterView').classList.add('hidden');
       document.getElementById('homeView').classList.remove('hidden');
