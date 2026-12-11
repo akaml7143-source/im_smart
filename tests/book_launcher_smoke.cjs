@@ -46,8 +46,10 @@ const {JSDOM,VirtualConsole}=require("jsdom");
   assert.ok(!d.getElementById("chapterView").classList.contains("hidden"),"chapter should open "+id);
   assert.ok(d.querySelectorAll("#learnSection .lesson-card").length>0,"lesson should render "+id);
   tested.push(id);w.goHome();
+  assert.ok(!d.getElementById("homeView").classList.contains("hidden"),"book home should return "+id);
+  w.openIntro();
   assert.notEqual(w.getComputedStyle(intro).display,"none","launcher must reopen "+id);
  }
  assert.equal(tested.length,8);if(errors.length)throw new Error(errors.join("\n"));
- w.close();console.log("PASS: all eight books and their first chapter/lesson opened: "+tested.join(", "));
+ w.close();console.log("PASS: all eight books, chapters, lessons and launcher transitions verified; portrait "+dimensions.width+"x"+dimensions.height+": "+tested.join(", "));
 })().catch(e=>{console.error(e);process.exitCode=1;});
