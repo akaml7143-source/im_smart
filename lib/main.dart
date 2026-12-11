@@ -549,7 +549,7 @@ const String _speechSynthesisShim = r'''
     } catch (_) {}
   }
 
-  window.__nativeSpeechEnd = function (id, succeeded) {
+  window.__nativeSpeechEnd = function (id, succeeded, message) {
     if (id !== activeId) return;
     var utterance = activeUtterance;
     activeId = null;
@@ -559,7 +559,8 @@ const String _speechSynthesisShim = r'''
     if (typeof callback === "function") {
       try {
         callback.call(utterance, {
-          type: succeeded ? "end" : "error"
+          type: succeeded ? "end" : "error",
+          message: message || ""
         });
       } catch (_) {}
     }
