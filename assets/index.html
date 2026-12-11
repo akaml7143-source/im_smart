@@ -2076,12 +2076,15 @@
         }
       };
 
-      utterance.onerror = () => {
+      utterance.onerror = (event) => {
         if (btnEl) {
           btnEl.classList.remove('speaking');
           btnEl.innerHTML = '🔊 اقرأ لي';
         }
-        showToast('💡 ملاحظة: تأكد من تفعيل حزمة الصوت العربي في إعدادات جهازك');
+        const message = event && event.message
+          ? event.message
+          : 'تعذر تشغيل الصوت. تحقق من تثبيت بيانات الصوت العربي وإعدادات تحويل النص إلى كلام.';
+        showToast(message);
       };
 
       window.speechSynthesis.speak(utterance);
