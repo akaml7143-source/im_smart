@@ -24,6 +24,16 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v6
 
+      - name: Set up Node.js for launcher smoke test
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test all book and chapter taps in a DOM runtime
+        run: |
+          npm install --no-save jsdom@26
+          node tests/book_launcher_smoke.cjs
+
       - name: Set up Flutter stable
         uses: flutter-actions/setup-flutter@v4
         with:
