@@ -160,6 +160,15 @@ class _ScienceHomePageState extends State<ScienceHomePage> {
 
     for (final locale in candidates) {
       try {
+        // Do not report speech as ready when the locale is only supported
+        // by the engine but its language data has not been installed.
+        try {
+          final installed = await _tts.isLanguageInstalled(locale);
+          if (installed == false) continue;
+        } catch (_) {
+          // Older engines may not expose the installed-language query.
+        }
+
         final availability = await _tts.isLanguageAvailable(locale);
         if (availability != null &&
             !_isAvailableLanguageResult(availability)) {
