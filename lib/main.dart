@@ -66,6 +66,8 @@ class _ScienceHomePageState extends State<ScienceHomePage> {
   }
 
   bool _isAvailableLanguageResult(dynamic value) {
+    // Android TextToSpeech uses 0, 1 and 2 for available locales;
+    // negative values indicate missing data or unsupported languages.
     if (value == true) return true;
     if (value is num) return value >= 0;
     return false;
@@ -79,49 +81,81 @@ class _ScienceHomePageState extends State<ScienceHomePage> {
     return text == 'success' || text == 'true';
   }
 
-  Future<String?> _resolveArabicLanguage() async {
-    if (_arabicTtsLanguage != null) return _arabicTtsLanguage;
+  String? _localeFromValue(dynamic value) {
+    if (value is Map) {
+      value = value['locale'] ?? value['language'] ?? value['name'];
+    }
+    final locale = value?.toString().trim().replaceAll('_', '-');
+    if (locale == null || !locale.toLowerCase().startsWith('ar')) {
+      return null;
+    }
+    return locale;
+  }
 
+  Future<List<Map<String, dynamic>>> _readArabicVoices() async {
+    try {
+      final dynamic result = await _tts.getVoices;
+      if (result is Iterable) {
+        final voices = <Map<String, dynamic>>[];
+        for (final item in result) {
+          if (item is Map) {
+            final voice = Map<String, dynamic>.from(item);
+            if (_localeFromValue(voice) != null) voices.add(voice);
+          }
+        }
+        // Prefer voices that do not require a network connection.
+        voices.sort((a, b) {
+          final aNetwork = a['network_required'] == true ? 1 : 0;
+          final bNetwork = b['network_required'] == true ? 1 : 0;
+          return aNetwork.compareTo(bNetwork);
+        });
+        return voices;
+      }
+    } catch (_) {}
+    return <Map<String, dynamic>>[];
+  }
+
+  Future<List<String>> _readArabicLanguages() async {
+    try {
+      final dynamic result = await _tts.getLanguages;
+      if (result is Iterable) {
+        final languages = <String>[];
+        for (final item in result) {
+          final locale = _localeFromValue(item);
+          if (locale != null && !languages.contains(locale)) {
+            languages.add(locale);
+          }
+        }
+        return languages;
+      }
+    } catch (_) {}
+    return <String>[];
+  }
+
+  Future<String?> _tryArabicOnCurrentEngine() async {
+    final voices = await _readArabicVoices();
+    final languages = await _readArabicLanguages();
     final candidates = <String>[];
-    final arabicVoices = <Map<String, dynamic>>[];
 
-    void addCandidate(dynamic value) {
-      final locale = value?.toString().trim().replaceAll('_', '-');
-      if (locale != null &&
-          locale.toLowerCase().startsWith('ar') &&
-          !candidates.contains(locale)) {
-        candidates.add(locale);
+    void addCandidate(String? value) {
+      if (value != null &&
+          value.toLowerCase().startsWith('ar') &&
+          !candidates.any((item) => item.toLowerCase() == value.toLowerCase())) {
+        candidates.add(value);
       }
     }
 
-    try {
-      final dynamic voicesResult = await _tts.getVoices;
-      if (voicesResult is Iterable) {
-        for (final item in voicesResult) {
-          if (item is Map) {
-            final voice = Map<String, dynamic>.from(item);
-            final locale = voice['locale']?.toString() ?? '';
-            if (locale.toLowerCase().startsWith('ar')) {
-              arabicVoices.add(voice);
-              addCandidate(locale);
-            }
-          }
-        }
-      }
-    } catch (_) {}
+    // Prefer a complete Arabic voice exposed by the installed engine.
+    for (final voice in voices) {
+      addCandidate(_localeFromValue(voice));
+    }
+    for (final language in languages) {
+      addCandidate(language);
+    }
 
-    try {
-      final dynamic languagesResult = await _tts.getLanguages;
-      if (languagesResult is Iterable) {
-        for (final language in languagesResult) {
-          addCandidate(language);
-        }
-      }
-    } catch (_) {}
-
-    // Prefer the Iraqi/Saudi/Egyptian Arabic variants, then generic Arabic.
+    // Some engines report only a language family and not country variants.
     for (final preferred in const ['ar-IQ', 'ar-SA', 'ar-EG', 'ar']) {
-      if (!candidates.contains(preferred)) candidates.add(preferred);
+      addCandidate(preferred);
     }
 
     for (final locale in candidates) {
@@ -131,45 +165,97 @@ class _ScienceHomePageState extends State<ScienceHomePage> {
             !_isAvailableLanguageResult(availability)) {
           continue;
         }
-        final result = await _tts.setLanguage(locale);
-        if (!_isSuccessfulLanguageResult(result)) continue;
 
-        _arabicTtsLanguage = locale;
+        final setResult = await _tts.setLanguage(locale);
+        if (!_isSuccessfulLanguageResult(setResult)) continue;
 
-        // Prefer an installed Arabic voice when the engine exposes its name.
-        final matchingVoices = arabicVoices.where((voice) {
-          final voiceLocale =
-              (voice['locale']?.toString() ?? '').replaceAll('_', '-');
-          return voiceLocale.toLowerCase() == locale.toLowerCase();
+        final matchingVoices = voices.where((voice) {
+          final voiceLocale = _localeFromValue(voice);
+          return voiceLocale != null &&
+              voiceLocale.toLowerCase() == locale.toLowerCase();
         }).toList();
-
-        matchingVoices.sort((a, b) {
-          final aNetwork = a['network_required'] == true ? 1 : 0;
-          final bNetwork = b['network_required'] == true ? 1 : 0;
-          return aNetwork.compareTo(bNetwork);
-        });
 
         if (matchingVoices.isNotEmpty) {
           final voice = matchingVoices.first;
           final name = voice['name']?.toString();
-          final voiceLocale = voice['locale']?.toString();
-          if (name != null &&
-              name.isNotEmpty &&
-              voiceLocale != null &&
-              voiceLocale.isNotEmpty) {
+          final voiceLocale = _localeFromValue(voice);
+          if (name != null && name.isNotEmpty && voiceLocale != null) {
             try {
               await _tts.setVoice({'name': name, 'locale': voiceLocale});
             } catch (_) {
-              // Keep the Arabic locale selected by setLanguage.
+              // setLanguage already selected a supported Arabic voice.
             }
           }
         }
 
-        return _arabicTtsLanguage;
-      } catch (_) {}
+        return locale;
+      } catch (_) {
+        // Continue to the next Arabic locale exposed by this TTS engine.
+      }
+    }
+    return null;
+  }
+
+  Future<String?> _resolveArabicLanguage({bool refresh = false}) async {
+    if (!refresh && _arabicTtsLanguage != null) {
+      return _arabicTtsLanguage;
+    }
+    _arabicTtsLanguage = null;
+
+    // Check the device's default engine first, then other installed engines.
+    // Some Android devices have an engine installed but do not expose Arabic
+    // voices until another installed TTS engine is selected.
+    final engines = <String>[];
+    String? defaultEngine;
+
+    try {
+      final dynamic value = await _tts.getDefaultEngine;
+      if (value != null && value.toString().trim().isNotEmpty) {
+        defaultEngine = value.toString().trim();
+        engines.add(defaultEngine);
+      }
+    } catch (_) {}
+
+    try {
+      final dynamic values = await _tts.getEngines;
+      if (values is Iterable) {
+        for (final item in values) {
+          final name = item is Map
+              ? (item['name'] ?? item['packageName'] ?? item['engine'])
+                    ?.toString()
+              : item?.toString();
+          if (name != null &&
+              name.trim().isNotEmpty &&
+              !engines.contains(name.trim())) {
+            engines.add(name.trim());
+          }
+        }
+      }
+    } catch (_) {}
+
+    // Always try the currently configured engine even if Android does not
+    // return a list of installed engines.
+    if (engines.isEmpty) engines.add('');
+
+    for (var index = 0; index < engines.length; index++) {
+      final engine = engines[index];
+      if (engine.isNotEmpty && engine != defaultEngine) {
+        try {
+          await _tts.setEngine(engine);
+          // Allow the Android TTS service to reconnect after engine changes.
+          await Future<void>.delayed(const Duration(milliseconds: 250));
+        } catch (_) {
+          continue;
+        }
+      }
+
+      final language = await _tryArabicOnCurrentEngine();
+      if (language != null) {
+        _arabicTtsLanguage = language;
+        return language;
+      }
     }
 
-    _arabicTtsLanguage = null;
     return null;
   }
 
@@ -235,38 +321,83 @@ class _ScienceHomePageState extends State<ScienceHomePage> {
       await _tts.stop();
       if (!mounted || requestId != _activeSpeechId) return;
 
-      final language = await _resolveArabicLanguage();
+      var language = await _resolveArabicLanguage();
       if (language == null) {
-        await _sendSpeechResult(requestId, false);
+        await _sendSpeechResult(
+          requestId,
+          false,
+          errorMessage:
+              'لم أجد صوتاً عربياً في محرك جهازك. افتح إعدادات تحويل النص إلى كلام وثبّت بيانات الصوت العربي، ثم أعد المحاولة.',
+        );
         return;
       }
 
       final requestedRate = (data['rate'] as num?)?.toDouble() ?? 0.92;
       final requestedPitch = (data['pitch'] as num?)?.toDouble() ?? 1.05;
 
-      await _tts.setLanguage(language);
+      var languageResult = await _tts.setLanguage(language);
+      if (!_isSuccessfulLanguageResult(languageResult)) {
+        language = (await _resolveArabicLanguage(refresh: true)) ?? '';
+        if (language.isEmpty) {
+          await _sendSpeechResult(
+            requestId,
+            false,
+            errorMessage: 'تعذر تفعيل الصوت العربي على هذا الجهاز.',
+          );
+          return;
+        }
+        languageResult = await _tts.setLanguage(language);
+        if (!_isSuccessfulLanguageResult(languageResult)) {
+          await _sendSpeechResult(
+            requestId,
+            false,
+            errorMessage: 'محرك الصوت لم يقبل اللغة العربية. تحقق من بيانات الصوت.',
+          );
+          return;
+        }
+      }
+
       await _tts.setSpeechRate(
         (requestedRate * 0.5).clamp(0.1, 1.0).toDouble(),
       );
       await _tts.setPitch(requestedPitch.clamp(0.5, 2.0).toDouble());
       await _tts.setVolume(1.0);
+      await _tts.setQueueMode(0);
 
       if (requestId != _activeSpeechId) return;
       final result = await _tts.speak(text, focus: true);
       if (requestId != _activeSpeechId) return;
-      await _sendSpeechResult(requestId, result == 1);
-    } catch (_) {
+
+      await _sendSpeechResult(
+        requestId,
+        result == 1,
+        errorMessage: result == 1
+            ? null
+            : 'محرك الصوت لم يتمكن من تشغيل القراءة. تحقق من مستوى الصوت ومحرك تحويل النص إلى كلام.',
+      );
+    } catch (error) {
       final failedId = requestId ?? _activeSpeechId;
       if (failedId != null && failedId == _activeSpeechId) {
-        await _sendSpeechResult(failedId, false);
+        await _sendSpeechResult(
+          failedId,
+          false,
+          errorMessage: 'حدث خطأ في تشغيل الصوت. أعد المحاولة بعد التحقق من إعدادات الصوت.',
+        );
       }
     }
   }
 
-  Future<void> _sendSpeechResult(int requestId, bool succeeded) async {
+  Future<void> _sendSpeechResult(
+    int requestId,
+    bool succeeded, {
+    String? errorMessage,
+  }) async {
     try {
+      final encodedError = errorMessage == null
+          ? 'null'
+          : jsonEncode(errorMessage);
       await _webController.runJavaScript(
-        'window.__nativeSpeechEnd($requestId, $succeeded);',
+        'window.__nativeSpeechEnd($requestId, $succeeded, $encodedError);',
       );
     } catch (_) {}
   }
