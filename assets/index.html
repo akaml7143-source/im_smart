@@ -2307,7 +2307,18 @@
       container.innerHTML = '';
 
       currentChapter.lessons.forEach(lesson => {
-        const fullSpeech = `${lesson.title}. ${lesson.text}. مثال: ${lesson.example}`;
+        const speechSource = currentBook.id === 'english'
+          ? `${lesson.text}. مثال: ${lesson.example}`
+          : `${lesson.title}. ${lesson.text}. مثال: ${lesson.example}`;
+        // The installed voice is Arabic. Keep English lesson audio in Arabic
+        // by reading the Arabic explanation and translation, not Latin words.
+        const fullSpeech = currentBook.id === 'english'
+          ? speechSource
+              .replace(/[A-Za-z][A-Za-z0-9'?!.,]*/g, ' ')
+              .replace(/[=:/]+/g, ' ')
+              .replace(/\s+/g, ' ')
+              .trim()
+          : speechSource;
         const card = document.createElement('div');
         card.className = 'lesson-card';
         card.innerHTML = `
