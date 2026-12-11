@@ -49,6 +49,14 @@
       display: none !important;
     }
 
+    /* Keep the intro screen hideable: #introView has higher specificity
+       than the generic .hidden class. */
+    #introView.hidden {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
     /* Intro Screen: Full viewport without scroll */
     #introView {
       position: fixed !important;
@@ -884,6 +892,46 @@
       pointer-events: auto !important;
       touch-action: manipulation !important;
       -webkit-tap-highlight-color: rgba(2,132,199,0.16) !important;
+    }
+
+    /* Responsive book launcher: same visual weight for every subject. */
+    #introView {
+      min-height: 100vh !important;
+      min-height: 100dvh !important;
+      overflow-y: auto !important;
+      overscroll-behavior: contain;
+    }
+    #introView:not(.hidden) { visibility: visible !important; }
+    .intro-books-wrap { max-width: 900px !important; }
+    .books-grid-8 { align-content: center !important; }
+    .book-tile {
+      width: 100% !important;
+      min-height: clamp(58px, 8.5vh, 92px) !important;
+      border: 2px solid rgba(255,255,255,.94) !important;
+      outline: none !important;
+      transform: none !important;
+      box-shadow: 0 5px 14px rgba(15,23,42,.08), 0 3px 0 #cbd5e1 !important;
+    }
+    .book-tile:focus, .book-tile:focus-visible {
+      outline: none !important;
+      border-color: rgba(255,255,255,.94) !important;
+      box-shadow: 0 5px 14px rgba(15,23,42,.08), 0 3px 0 #cbd5e1 !important;
+    }
+    .book-tile:active {
+      transform: translateY(1px) !important;
+    }
+    @media (min-width: 700px) {
+      .intro-hero { height: clamp(210px, 34vh, 340px) !important; max-width: 560px !important; }
+      .kid-portrait { width: min(54vw, 360px) !important; }
+      .books-grid-8 { gap: 14px 18px !important; }
+      .book-tile { min-height: 76px !important; padding: 12px 20px !important; }
+      .book-tile-name { font-size: clamp(1rem, 1.6vw, 1.35rem) !important; }
+    }
+    @media (max-height: 650px) {
+      #introView { justify-content: flex-start !important; gap: 8px !important; }
+      .intro-hero { height: 145px !important; }
+      .intro-books-wrap { flex: 0 0 auto !important; }
+      .book-tile { min-height: 52px !important; padding: 6px 9px !important; }
     }
 </style>
 </head>
@@ -2134,22 +2182,13 @@
           lastActivation = now;
           selectBook(book.id);
         };
-        btn.onclick = event => { event.preventDefault(); activateBook(); };
-        btn.addEventListener('pointerup', event => {
-          if (event.pointerType === 'touch') {
-            event.preventDefault();
-            activateBook();
-          }
-        });
-        btn.addEventListener('touchend', event => {
+        // Use the browser's single synthesized click event for both
+        // touch and mouse. Multiple pointer/touch handlers caused duplicate
+        // activation and inconsistent taps inside Android WebView.
+        btn.addEventListener('click', event => {
           event.preventDefault();
           activateBook();
-        }, { passive: false });
-        btn.addEventListener('keydown', event => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            activateBook();
-          }
+          btn.blur();
         });
         grid.appendChild(btn);
       });
