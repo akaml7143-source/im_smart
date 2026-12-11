@@ -2168,8 +2168,10 @@
       grid.innerHTML = '';
       booksCatalog.forEach(book => {
         const btn = document.createElement('button');
+        btn.type = 'button';
         btn.className = 'book-tile';
-        btn.onclick = () => selectBook(book.id);
+        btn.dataset.bookId = book.id;
+        btn.setAttribute('aria-label', 'فتح كتاب ' + book.name);
         btn.innerHTML = `
           <span class="book-tile-icon" style="background:${book.badgeBg}; color:${book.badgeColor}">${book.icon}</span>
           <span class="book-tile-name">${book.name}</span>
@@ -2186,16 +2188,25 @@
     }
 
     function selectBook(bookId) {
-      playTone('click');
-      const found = booksCatalog.find(b => b.id === bookId);
-      if (!found) return;
-      currentBook = found;
+      try {
+        playTone('click');
+        const found = booksCatalog.find(b => b.id === String(bookId));
+        if (!found || !Array.isArray(found.units) || found.units.length === 0) {
+          showToast('تعذر فتح هذا الكتاب. أعد المحاولة.');
+          return;
+        }
+        currentBook = found;
+        currentChapter = null;
       document.getElementById('introView').classList.add('hidden');
       document.getElementById('appShell').classList.remove('hidden');
       document.getElementById('chapterView').classList.add('hidden');
       document.getElementById('homeView').classList.remove('hidden');
       renderHome();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (error) {
+        console.error('selectBook failed:', error);
+        showToast('حدث خطأ أثناء فتح الكتاب. حاول مرة أخرى.');
+      }
     }
 
     // ==========================================
@@ -2215,7 +2226,7 @@
         unit.chapters.forEach(ch => {
           const isDone = state.completedChapters.includes(ch.id);
           chaptersHTML += `
-            <button class="chapter-btn ${isDone ? 'completed' : ''}" onclick="openChapter('${ch.id}')">
+            <button type="button" class="chapter-btn ${isDone ? 'completed' : ''}" data-chapter-id="${ch.id}">
               <span>${ch.title}</span>
               <span>${isDone ? '✅ مكتمل' : 'ابدأ ⬅️'}</span>
             </button>
@@ -2260,7 +2271,9 @@
     let quizScore = 0;
 
     function openChapter(chapterId) {
+      try {
       playTone('click');
+      currentChapter = null;
       for (const u of currentBook.units) {
         const found = u.chapters.find(c => c.id === chapterId);
         if (found) {
@@ -2278,6 +2291,10 @@
       renderLessons();
       resetActivities();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (error) {
+        console.error('openChapter failed:', error);
+        showToast('تعذر فتح الدرس. أعد المحاولة.');
+      }
     }
 
     function switchTab(tab) {
@@ -3164,6 +3181,35 @@
     })();
 
     renderIntroBooks();
+
+    // Android WebView: delegated tap handling for all book and chapter cards.
+    const introGrid = document.getElementById('introBooksGrid');
+    introGrid.addEventListener('click', event => {
+      const tile = event.target.closest('[data-book-id]');
+      if (!tile) return;
+      event.preventDefault();
+      selectBook(tile.dataset.bookId);
+    });
+    introGrid.addEventListener('touchend', event => {
+      const tile = event.target.closest('[data-book-id]');
+      if (!tile) return;
+      event.preventDefault();
+      selectBook(tile.dataset.bookId);
+    }, { passive: false });
+
+    const unitsGrid = document.getElementById('unitsGrid');
+    unitsGrid.addEventListener('click', event => {
+      const button = event.target.closest('[data-chapter-id]');
+      if (!button) return;
+      event.preventDefault();
+      openChapter(button.dataset.chapterId);
+    });
+    unitsGrid.addEventListener('touchend', event => {
+      const button = event.target.closest('[data-chapter-id]');
+      if (!button) return;
+      event.preventDefault();
+      openChapter(button.dataset.chapterId);
+    }, { passive: false });
   </script>
 </body>
 </html>
